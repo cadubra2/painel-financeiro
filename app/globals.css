@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+:root {
+  --fundo: #f5f4f0;
+  --superficie: #ffffff;
+  --superficie-2: #f0eee8;
+  --borda: #dedad0;
+  --texto: #1b2230;
+  --texto-fraco: #535b69;
+  --marca: #1f3a5f;
+  --marca-texto: #ffffff;
+  --bom: #0b6b2e;
+  --bom-fundo: #e3f3e7;
+  --atencao: #7a4f00;
+  --atencao-fundo: #fdf0d5;
+  --ruim: #b42318;
+  --ruim-fundo: #fde7e5;
+  --info: #1f4f8a;
+  --info-fundo: #e5eef9;
+  --exemplo-fundo: #fff4c2;
+  --exemplo-texto: #5c4300;
+  /* Séries dos gráficos (versão 2, 18/11/2026): entrou, despesas, aos sócios (listrada), grade e linha de referência. */
+  --serie-entrou: #2a78d6;
+  --serie-despesas: #e0602b;
+  --serie-socios: #158a5f;
+  --grade: #e6e3db;
+  --referencia: #535b69;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fundo: #12161d;
+    --superficie: #1b212b;
+    --superficie-2: #232a36;
+    --borda: #343d4c;
+    --texto: #eef1f5;
+    --texto-fraco: #b3bccb;
+    --marca: #9cc1ec;
+    --marca-texto: #10213a;
+    --bom: #7fd99a;
+    --bom-fundo: #173323;
+    --atencao: #f2c36b;
+    --atencao-fundo: #3a2c10;
+    --ruim: #ff9a8f;
+    --ruim-fundo: #43201c;
+    --info: #a9c8f0;
+    --info-fundo: #1d2c42;
+    --exemplo-fundo: #3d3410;
+    --exemplo-texto: #ffe18a;
+    --serie-entrou: #4a93ea;
+    --serie-despesas: #e8743f;
+    --serie-socios: #2bb683;
+    --grade: #2c3340;
+    --referencia: #b3bccb;
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-fundo: var(--fundo);
+  --color-superficie: var(--superficie);
+  --color-superficie-2: var(--superficie-2);
+  --color-borda: var(--borda);
+  --color-texto: var(--texto);
+  --color-fraco: var(--texto-fraco);
+  --color-marca: var(--marca);
+  --color-marca-texto: var(--marca-texto);
+  --color-bom: var(--bom);
+  --color-bom-fundo: var(--bom-fundo);
+  --color-atencao: var(--atencao);
+  --color-atencao-fundo: var(--atencao-fundo);
+  --color-ruim: var(--ruim);
+  --color-ruim-fundo: var(--ruim-fundo);
+  --color-info: var(--info);
+  --color-info-fundo: var(--info-fundo);
+  --color-exemplo-fundo: var(--exemplo-fundo);
+  --color-exemplo-texto: var(--exemplo-texto);
+  --color-serie-entrou: var(--serie-entrou);
+  --color-serie-despesas: var(--serie-despesas);
+  --color-serie-socios: var(--serie-socios);
+  --color-grade: var(--grade);
+  --color-referencia: var(--referencia);
+  /* Tokens do shadcn/ui (components/shadcn) apontando para os do painel: um tema só. */
+  --color-background: var(--fundo);
+  --color-foreground: var(--texto);
+  --color-card: var(--superficie);
+  --color-card-foreground: var(--texto);
+  --color-muted: var(--superficie-2);
+  --color-muted-foreground: var(--texto-fraco);
+  --color-border: var(--borda);
+  --color-input: var(--borda);
+  --color-ring: var(--marca);
+  --color-primary: var(--marca);
+  --color-primary-foreground: var(--marca-texto);
+  --color-accent: var(--superficie-2);
+  --color-accent-foreground: var(--texto);
+  --color-chart-1: var(--serie-entrou);
+  --color-chart-2: var(--serie-despesas);
+  --color-chart-3: var(--serie-socios);
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--fundo);
+  color: var(--texto);
+}
+
+.numero {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Marcador da distribuição aos sócios: listrado, para não depender só da cor. */
+.listrado {
+  background: repeating-linear-gradient(135deg, var(--serie-socios) 0 3px, transparent 3px 5px);
+  border: 1.5px solid var(--serie-socios);
+}
+
+/* Extrato em tabela (versão 2): no computador, tabela; no celular, cada linha vira um cartão, sem rolagem lateral. */
+.tabela-extrato .so-celular {
+  display: none;
+}
+@media (max-width: 719px) {
+  .tabela-extrato thead {
+    display: none;
+  }
+  .tabela-extrato,
+  .tabela-extrato tbody,
+  .tabela-extrato td {
+    display: block;
+    width: 100%;
+  }
+  .tabela-extrato tr.linha {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 10px;
+    padding: 8px 0;
+  }
+  .tabela-extrato tr.linha td {
+    padding: 0;
+  }
+  .tabela-extrato td.c-dia {
+    grid-column: 1 / -1;
+    font-size: 12px;
+  }
+  .tabela-extrato td.c-desc {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .tabela-extrato td.c-valor {
+    grid-column: 2;
+    grid-row: 2;
+    padding-top: 12px;
+  }
+  .tabela-extrato td.c-fonte {
+    grid-column: 1 / -1;
+    font-size: 12px;
+    color: var(--texto-fraco);
+  }
+  .tabela-extrato td.c-cat {
+    display: none;
+  }
+  .tabela-extrato .so-celular {
+    display: inline;
+  }
+  .tabela-extrato tr.detalhe {
+    display: block;
+  }
+}

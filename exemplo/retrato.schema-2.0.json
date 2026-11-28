@@ -1,0 +1,2580 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://painel-financeiro.local/retrato.schema-2.0.json",
+  "title": "Retrato do Financeiro do escritório — contrato 2.0",
+  "description": "Painel do sócio (BRIEFING-v2.md): TODOS os dados do financeiro, crus e ao vivo, cada linha com a sua fonte e a sua situação de conferência. Resumo em CONTRATO-2.0.md. Proibido em qualquer campo: CPF/CNPJ (nem hash, nem máscara), endereço, e-mail, telefone, texto de conversa ou do grupo, descrição livre do banco, nome de arquivo, imagem/link de comprovante, número de conta, salário de uma pessoa, líquido por sócio.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "versao_do_contrato",
+    "gerado_em",
+    "fuso",
+    "coletor",
+    "pacote",
+    "parametros",
+    "fontes",
+    "conexao_do_banco",
+    "saldos",
+    "extrato",
+    "a_receber",
+    "contratos",
+    "consultas",
+    "parcelas_do_drive",
+    "clientes",
+    "resumo_mensal",
+    "conferencia",
+    "lacunas"
+  ],
+  "properties": {
+    "versao_do_contrato": {
+      "enum": [
+        "2.0.0"
+      ],
+      "description": "2.0.0 (16/10): extrato unificado (substitui movimentos + planilha.*), saldos, contratos, consultas, parcelas_do_drive; sai a ficha e o telefone. Muda o MAIOR quando um campo some ou muda de sentido."
+    },
+    "gerado_em": {
+      "$ref": "#/$defs/instante"
+    },
+    "fuso": {
+      "const": "America/Fortaleza"
+    },
+    "coletor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "versao",
+        "intervalo_minutos",
+        "rodada_ms"
+      ],
+      "properties": {
+        "versao": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "intervalo_minutos": {
+          "type": "number",
+          "minimum": 1
+        },
+        "rodada_ms": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        }
+      }
+    },
+    "pacote": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rodada_id",
+        "parte",
+        "de",
+        "conteudo_sha256"
+      ],
+      "properties": {
+        "rodada_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{8,40}$"
+        },
+        "parte": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "de": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "conteudo_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "sha256 do retrato sem gerado_em, coletor e pacote. Igual ao anterior = nada mudou."
+        }
+      },
+      "description": "Reserva para paginar. Hoje sempre parte 1 de 1. Se o gzip passar de 3 MB, o extrato vai partido por mês em 'de' partes com o mesmo rodada_id (as outras listas só na parte 1); o painel publica só com todas."
+    },
+    "parametros": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "inicio_do_financeiro",
+        "mercado_pago_desde",
+        "janela_de",
+        "janela_ate",
+        "previstas_ate",
+        "janela_meses",
+        "modo_do_grupo"
+      ],
+      "properties": {
+        "inicio_do_financeiro": {
+          "$ref": "#/$defs/data"
+        },
+        "mercado_pago_desde": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/data"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "janela_de": {
+          "$ref": "#/$defs/data"
+        },
+        "janela_ate": {
+          "$ref": "#/$defs/data"
+        },
+        "previstas_ate": {
+          "$ref": "#/$defs/data"
+        },
+        "janela_meses": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "modo_do_grupo": {
+          "enum": [
+            "conciliacao",
+            "lancamento",
+            "desconhecido"
+          ]
+        }
+      }
+    },
+    "fontes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/fonte"
+      },
+      "description": "Saúde dos dados: uma linha por fonte, SEMPRE as 18."
+    },
+    "conexao_do_banco": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/conexao_do_banco"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "saldos": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "lido_em",
+            "falha_na_leitura",
+            "contas"
+          ],
+          "properties": {
+            "lido_em": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/instante"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "falha_na_leitura": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 200,
+              "pattern": "^(?!.*\\d{8})(?!.*\\d{3}\\.\\d{3}\\.\\d{3}-?\\d{2})(?!.*\\d{2}\\.\\d{3}\\.\\d{3}/?\\d{4})(?!.*\\d{4,5}-\\d{4})(?!.*@)[^\\n\\r]*$"
+            },
+            "contas": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/conta_do_banco"
+              },
+              "maxItems": 20
+            }
+          },
+          "description": "Pluggy GET /accounts do item já lido (MeuPluggy: o banco atualiza 1x/dia). null = não configurado."
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "extrato": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/transacao"
+      },
+      "description": "Toda transação de toda fonte, na janela (e as previstas até previstas_ate)."
+    },
+    "a_receber": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/recebivel"
+      }
+    },
+    "contratos": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "situacao",
+            "itens"
+          ],
+          "properties": {
+            "situacao": {
+              "enum": [
+                "ok",
+                "falhou",
+                "nao_configurada"
+              ]
+            },
+            "itens": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/contrato"
+              }
+            }
+          },
+          "description": "ZapSign, documentos criados na janela. null = o coletor não lê o ZapSign."
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "consultas": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/consulta"
+      },
+      "description": "Casos com 'consulta paga' (tipo_de_consulta) criados na janela."
+    },
+    "parcelas_do_drive": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/parcela_do_drive"
+      },
+      "description": "O que o leitor do Drive entendeu dos NOMES dos comprovantes com parcela (o nome do arquivo não vai)."
+    },
+    "clientes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/cliente"
+      },
+      "description": "Dicionário dos clientes citados no retrato (extrato, a receber, contratos, consultas)."
+    },
+    "resumo_mensal": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/resumo_mensal"
+      },
+      "description": "BD_Painel_BI, só os totais, histórico inteiro."
+    },
+    "conferencia": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lancamentos",
+        "avisos_abertos",
+        "grupo"
+      ],
+      "properties": {
+        "lancamentos": {
+          "$ref": "#/$defs/resumo_dos_lancamentos"
+        },
+        "avisos_abertos": {
+          "type": "array",
+          "description": "Avisos da Central do hub ainda não resolvidos, só contagem (agent_inbox_items, ref_kind fin_*).",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "tipo",
+              "quantidade",
+              "mais_antigo_em"
+            ],
+            "properties": {
+              "tipo": {
+                "type": "string",
+                "pattern": "^fin_[a-z_]+$",
+                "examples": [
+                  "fin_comprovante_sem_par",
+                  "fin_credito_sem_par",
+                  "fin_planilha_conferencia",
+                  "fin_export_financeiro",
+                  "fin_extrato_off",
+                  "fin_mercado_pago_off",
+                  "fin_planilha_off"
+                ]
+              },
+              "quantidade": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "mais_antigo_em": {
+                "oneOf": [
+                  {
+                    "$ref": "#/$defs/instante"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "grupo": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mensagens",
+            "com_anexo",
+            "desde_o_inicio",
+            "com_anexo_desde_o_inicio",
+            "ultima_mensagem_em",
+            "lidos_por_ia",
+            "lancamentos_com_contato",
+            "lancamentos_com_caso"
+          ],
+          "properties": {
+            "mensagens": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "com_anexo": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "desde_o_inicio": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "com_anexo_desde_o_inicio": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "ultima_mensagem_em": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/instante"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "lidos_por_ia": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "lancamentos_com_contato": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "lancamentos_com_caso": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "description": "Grupo do WhatsApp do Financeiro: só contagens. O texto e o comprovante NUNCA vão."
+        }
+      }
+    },
+    "lacunas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "codigo",
+          "gravidade",
+          "texto",
+          "o_que_fazer"
+        ],
+        "properties": {
+          "codigo": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$"
+          },
+          "gravidade": {
+            "enum": [
+              "info",
+              "atencao",
+              "grave"
+            ]
+          },
+          "texto": {
+            "type": "string",
+            "maxLength": 280,
+            "pattern": "^(?!.*\\d{8})(?!.*\\d{3}\\.\\d{3}\\.\\d{3}-?\\d{2})(?!.*\\d{2}\\.\\d{3}\\.\\d{3}/?\\d{4})(?!.*\\d{4,5}-\\d{4})(?!.*@)[^\\n\\r]*$"
+          },
+          "o_que_fazer": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 280,
+            "pattern": "^(?!.*\\d{8})(?!.*\\d{3}\\.\\d{3}\\.\\d{3}-?\\d{2})(?!.*\\d{2}\\.\\d{3}\\.\\d{3}/?\\d{4})(?!.*\\d{4,5}-\\d{4})(?!.*@)[^\\n\\r]*$"
+          }
+        }
+      }
+    },
+    "por_captacao_e_advogado": {
+      "description": "1.5.0 — OPCIONAL. Relatório por captação e por advogado responsável, já SOMADO pelo coletor: só agregados, nenhum nome de cliente, nenhum id. Ausente = o coletor ainda não manda (o painel mostra 'ainda sem dados'); null = o coletor tentou e não conseguiu montar. Regras de atribuição em ENVIO-DO-RETRATO.md, seção 1.5.0.",
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/relatorio_por_grupo"
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "data": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "instante": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "mes": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}$"
+    },
+    "centavos": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Sempre positivo; o sentido está em direcao."
+    },
+    "id_opaco": {
+      "type": "string",
+      "pattern": "^[a-z]{2}_[A-Za-z0-9_-]{8,32}$",
+      "description": "Prefixo + base64url(HMAC-SHA256(sal do coletor, id de origem))[0:16]. Estável entre rodadas; não revela o uuid do hub. Prefixos: mv_ (banco, o MESMO do 1.x), pe_/ps_/po_ (linha da planilha: entradas/saídas/obra), pa_ (pessoal agregado), cl_ (cliente), cs_ (caso), ar_ (a receber), zs_ (ZapSign), dv_/dg_ (Drive: item/grupo), ct_ (conta do banco)."
+    },
+    "nome_de_pessoa": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 120,
+      "pattern": "^(?!.*\\d{8})(?!.*\\d{3}\\.\\d{3}\\.\\d{3}-?\\d{2})(?!.*\\d{2}\\.\\d{3}\\.\\d{3}/?\\d{4})(?!.*\\d{4,5}-\\d{4})(?!.*@)[^\\n\\r]*$",
+      "description": "Nome como está na fonte, depois de semDocumento(). O padrão recusa CPF/CNPJ/telefone/e-mail."
+    },
+    "fonte": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "nome",
+        "situacao",
+        "ultima_leitura_em",
+        "ultimo_dado_em",
+        "cobre_desde",
+        "esperado_a_cada_horas",
+        "registros",
+        "na_janela",
+        "observacao"
+      ],
+      "properties": {
+        "id": {
+          "enum": [
+            "pluggy_conta",
+            "pluggy_cartao",
+            "pluggy_saldos",
+            "mercado_pago",
+            "grupo_whatsapp",
+            "lancamentos_hub",
+            "planilha_entradas",
+            "planilha_saidas",
+            "planilha_obra",
+            "planilha_resumo",
+            "casos_hub",
+            "zapsign",
+            "drive_financeiro",
+            "moskit",
+            "astrea",
+            "banco_do_brasil",
+            "asaas",
+            "cartoes_dos_socios"
+          ]
+        },
+        "nome": {
+          "type": "string",
+          "maxLength": 60,
+          "pattern": "^(?!.*\\d{8})(?!.*\\d{3}\\.\\d{3}\\.\\d{3}-?\\d{2})(?!.*\\d{2}\\.\\d{3}\\.\\d{3}/?\\d{4})(?!.*\\d{4,5}-\\d{4})(?!.*@)[^\\n\\r]*$"
+        },
+        "situacao": {
+          "enum": [
+            "ok",
+            "atrasada",
+            "parada",
+            "falhou",
+            "nao_configurada",
+            "nao_existe",
+            "so_pela_planilha"
+          ],
+          "description": "atrasada = último dado mais velho que o esperado; parada = mais que 3x; falhou = a leitura DESTA rodada deu erro (o resto do retrato segue; nunca troque o dado que falta por zero); nao_configurada = existe, mas o coletor não lê; so_pela_planilha = o dinheiro existe, mas só aparece quando a Júlia lança na planilha (Banco do Brasil, Asaas, cartões dos sócios)."
+        },
+        "ultima_leitura_em": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/instante"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ultimo_dado_em": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/instante"
+            },
+            {
+              "$ref": "#/$defs/data"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cobre_desde": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/data"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Data do registro MAIS ANTIGO que a fonte tem."
+        },
+        "esperado_a_cada_horas": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "registros": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Total que a fonte tem (não só a janela)."
+        },
+        "na_janela": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Quantos registros desta fonte vieram neste retrato."
+        },
+        "observacao": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 280,
+          "pattern": "^(?!.*\\d{8})(?!.*\\d{3}\\.\\d{3}\\.\\d{3}-?\\d{2})(?!.*\\d{2}\\.\\d{3}\\.\\d{3}/?\\d{4})(?!.*\\d{4,5}-\\d{4})(?!.*@)[^\\n\\r]*$"
+        }
+      }
+    },
+    "pessoa": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "papel",
+        "nome",
+        "cliente_id",
+        "como_ligou"
+      ],
+      "properties": {
+        "papel": {
+          "enum": [
+            "pagador",
+            "cliente",
+            "fornecedor",
+            "estabelecimento"
+          ]
+        },
+        "nome": {
+          "$ref": "#/$defs/nome_de_pessoa"
+        },
+        "cliente_id": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/id_opaco"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "como_ligou": {
+          "enum": [
+            null,
+            "lancamento_com_contato",
+            "documento_igual",
+            "nome_exato_unico",
+            "par_na_planilha",
+            "nome_da_planilha"
+          ],
+          "description": "Como a linha foi ligada a um cliente do hub (cliente_id), na ordem de certeza. par_na_planilha = o banco herdou o cliente da linha da planilha que casou com ele. nome_da_planilha = o nome veio da coluna CLIENTE e não ligou a ninguém do hub (cliente_id null). O documento (hash) nunca sai da VPS."
+        }
+      },
+      "description": "Quem está do outro lado. Entrada: pagador/cliente. Saída: fornecedor (só quando a linha casou com uma da planilha que NÃO é de pessoal) ou estabelecimento (compra no cartão). null = não se sabe ou é pessoal (salário nunca leva nome)."
+    },
+    "caso_curto": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "area",
+        "advogado",
+        "captacao",
+        "origem",
+        "status"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id_opaco"
+        },
+        "area": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 60,
+          "pattern": "^(?!.*\\d{8})(?!.*\\d{3}\\.\\d{3}\\.\\d{3}-?\\d{2})(?!.*\\d{2}\\.\\d{3}\\.\\d{3}/?\\d{4})(?!.*\\d{4,5}-\\d{4})(?!.*@)[^\\n\\r]*$"
+        },
+        "advogado": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^(?!.*\\d)[^\\s@]{1,30}$",
+          "description": "Só o PRIMEIRO nome (o schema recusa espaço). Dono do caso; senão responsavel_pelo_processo."
+        },
+        "captacao": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 40,
+          "pattern": "^(?!.*\\d{8})(?!.*\\d{3}\\.\\d{3}\\.\\d{3}-?\\d{2})(?!.*\\d{2}\\.\\d{3}\\.\\d{3}/?\\d{4})(?!.*\\d{4,5}-\\d{4})(?!.*@)[^\\n\\r]*$",
+          "description": "A PESSOA que trouxe o cliente (duas = 'A, B')."
+        },
+        "origem": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 40,
+          "pattern": "^(?!.*\\d{8})(?!.*\\d{3}\\.\\d{3}\\.\\d{3}-?\\d{2})(?!.*\\d{2}\\.\\d{3}\\.\\d{3}/?\\d{4})(?!.*\\d{4,5}-\\d{4})(?!.*@)[^\\n\\r]*$",
+          "description": "O CANAL (Instagram, Indicação…). 'Não identificado' vira null."
+        },
+        "status": {
+          "enum": [
+            "open",
+            "won",
+            "lost"
+          ]
+        }
+      }
+    },
+    "lancamento_do_hub": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "tipo",
+        "criado_em",
+        "revisado_em",
+        "tem_comprovante",
+        "captacao",
+        "tem_caso"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "rascunho",
+            "confirmado",
+            "descartado"
+          ]
+        },
+        "tipo": {
+          "enum": [
+            "receita",
+            "despesa",
+            null
+          ]
+        },
+        "criado_em": {
+          "$ref": "#/$defs/instante"
+        },
+        "revisado_em": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/instante"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tem_comprovante": {
+          "type": "boolean"
+        },
+        "captacao": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 40,
+          "pattern": "^(?!.*\\d{8})(?!.*\\d{3}\\.\\d{3}\\.\\d{3}-?\\d{2})(?!.*\\d{2}\\.\\d{3}\\.\\d{3}/?\\d{4})(?!.*\\d{4,5}-\\d{4})(?!.*@)[^\\n\\r]*$"
+        },
+        "tem_caso": {
+          "type": "boolean"
+        }
+      },
+      "description": "O rascunho do hub ligado à transação (fin_lancamentos.transacao_bancaria_id). O texto, a observação e o anexo NÃO vão."
+    },
+    "transacao": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "fonte",
+        "banco",
+        "conta",
+        "data",
+        "data_no_caixa",
+        "ocorrido_em",
+        "direcao",
+        "valor_cents",
+        "bruto_cents",
+        "taxa_cents",
+        "situacao",
+        "natureza",
+        "operacao",
+        "descricao_curta",
+        "categoria",
+        "pessoa",
+        "caso",
+        "conferencia",
+        "soma",
+        "possivel_dobra_com",
+        "agregada"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id_opaco"
+        },
+        "fonte": {
+          "enum": [
+            "mercado_pago",
+            "pluggy_conta",
+            "pluggy_cartao",
+            "planilha_entradas",
+            "planilha_saidas",
+            "planilha_obra"
+          ]
+        },
+        "banco": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 40,
+          "pattern": "^(?!.*\\d{8})(?!.*\\d{3}\\.\\d{3}\\.\\d{3}-?\\d{2})(?!.*\\d{2}\\.\\d{3}\\.\\d{3}/?\\d{4})(?!.*\\d{4,5}-\\d{4})(?!.*@)[^\\n\\r]*$",
+          "description": "Onde o dinheiro passou: 'Mercado Pago' no extrato; a coluna BANCO da planilha (Banco do Brasil, Asaas, Cartão Tiago…)."
+        },
+        "conta": {
+          "enum": [
+            "conta_corrente",
+            "cartao_credito",
+            null
+          ],
+          "description": "Só no banco (fin_transacoes_bancarias.conta_tipo)."
+        },
+        "data": {
+          "$ref": "#/$defs/data"
+        },
+        "data_no_caixa": {
+          "$ref": "#/$defs/data"
+        },
+        "ocorrido_em": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/instante"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "direcao": {
+          "enum": [
+            "entrada",
+            "saida"
+          ]
+        },
+        "valor_cents": {
+          "$ref": "#/$defs/centavos"
+        },
+        "bruto_cents": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/centavos"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "taxa_cents": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/centavos"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "situacao": {
+          "enum": [
+            "pendente",
+            "lancada",
+            "removida",
+            "registrada",
+            "prevista"
+          ],
+          "description": "Banco: pendente (aparece, marcada) | lancada | removida (removida_em). Planilha: registrada | prevista (data futura: parcela do cartão, obra)."
+        },
+        "natureza": {
+          "enum": [
+            "movimento",
+            "transferencia_cartao"
+          ]
+        },
+        "operacao": {
+          "enum": [
+            "pix",
+            "boleto",
+            "cartao",
+            "transferencia",
+            "tarifa",
+            "rendimento",
+            "liberacao_mp",
+            "outro",
+            null
+          ]
+        },
+        "descricao_curta": {
+          "type": "string",
+          "maxLength": 80,
+          "pattern": "^(?!.*\\d{8})(?!.*\\d{3}\\.\\d{3}\\.\\d{3}-?\\d{2})(?!.*\\d{2}\\.\\d{3}\\.\\d{3}/?\\d{4})(?!.*\\d{4,5}-\\d{4})(?!.*@)[^\\n\\r]*$",
+          "description": "Montada pelo coletor com vocabulário fixo ('Pix recebido', 'Cartão · <estabelecimento>', '<conta> · <área>'). NUNCA a descrição do banco, o texto do grupo ou a coluna OBJETO."
+        },
+        "categoria": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "plano",
+            "conta",
+            "tipo",
+            "operacional",
+            "tipo_de_entrada",
+            "de_onde"
+          ],
+          "properties": {
+            "plano": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 80,
+              "pattern": "^(?!.*\\d{8})(?!.*\\d{3}\\.\\d{3}\\.\\d{3}-?\\d{2})(?!.*\\d{2}\\.\\d{3}\\.\\d{3}/?\\d{4})(?!.*\\d{4,5}-\\d{4})(?!.*@)[^\\n\\r]*$"
+            },
+            "conta": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "maxLength": 80,
+              "pattern": "^(?!.*\\d{8})(?!.*\\d{3}\\.\\d{3}\\.\\d{3}-?\\d{2})(?!.*\\d{2}\\.\\d{3}\\.\\d{3}/?\\d{4})(?!.*\\d{4,5}-\\d{4})(?!.*@)[^\\n\\r]*$"
+            },
+            "tipo": {
+              "enum": [
+                "Fixo",
+                "Variável",
+                null
+              ]
+            },
+            "operacional": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "tipo_de_entrada": {
+              "enum": [
+                null,
+                "consulta",
+                "contrato_inicial",
+                "parcela",
+                "exito",
+                "mensal",
+                "alfa",
+                "sucumbencia",
+                "parceria",
+                "financeira",
+                "outra"
+              ],
+              "description": "Só em entrada. Derivado da coluna CONTA (D) da 4. Entradas, ou da linha que casou com o banco."
+            },
+            "de_onde": {
+              "enum": [
+                null,
+                "planilha",
+                "lancamento_hub",
+                "operacao"
+              ]
+            }
+          }
+        },
+        "pessoa": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/pessoa"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "caso": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/caso_curto"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "conferencia": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "situacao",
+            "por",
+            "em",
+            "linha_da_planilha",
+            "par",
+            "par_ids",
+            "lancamento"
+          ],
+          "properties": {
+            "situacao": {
+              "enum": [
+                "conferido",
+                "nao_conferido",
+                "descartado"
+              ],
+              "description": "conferido = a Júlia lançou na planilha (a linha da planilha, ou o banco com par nela) OU confirmou no hub. descartado = o rascunho ligado foi descartado (é assim que ela marca uma DOBRA)."
+            },
+            "por": {
+              "enum": [
+                "planilha",
+                "hub",
+                null
+              ]
+            },
+            "em": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/instante"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "linha_da_planilha": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 2
+            },
+            "par": {
+              "enum": [
+                "casou",
+                "sem_par",
+                "banco_nao_ligado",
+                "antes_do_banco",
+                "nao_se_aplica"
+              ],
+              "description": "Cruzamento banco × planilha. sem_par: no banco = ainda não lançado; na planilha = o banco (Mercado Pago) não trouxe (ex.: Pluggy parado). banco_nao_ligado: planilha de Banco do Brasil, Asaas, cartão de sócio. antes_do_banco: data anterior a inicio_do_financeiro."
+            },
+            "par_ids": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/id_opaco"
+              },
+              "maxItems": 200,
+              "description": "As linhas do outro lado do par (o cartão do mês 'ALFA' casa com várias)."
+            },
+            "lancamento": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/lancamento_do_hub"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        },
+        "soma": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "na_soma",
+            "motivo_fora"
+          ],
+          "properties": {
+            "na_soma": {
+              "type": "boolean"
+            },
+            "motivo_fora": {
+              "enum": [
+                null,
+                "transferencia_cartao",
+                "entrada_pluggy_depois_do_corte",
+                "descartado_na_conferencia",
+                "removida_pelo_banco",
+                "espelho_do_banco",
+                "prevista",
+                "antes_do_inicio_no_banco"
+              ]
+            }
+          },
+          "description": "Some valor_cents das linhas com na_soma = true, por data_no_caixa (entradas − saídas). O espelho já vem fora; nada conta duas vezes."
+        },
+        "possivel_dobra_com": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id_opaco"
+          },
+          "maxItems": 20,
+          "description": "Parece o MESMO dinheiro e as duas linhas ainda estão na soma (REGRA_DA_DOBRA do hub: Pluggy 'Depósito' + MP 'Pagamento recebido', mesmo valor e dia). O painel avisa; não desconta."
+        },
+        "agregada": {
+          "type": "boolean",
+          "description": "true = soma do mês de UMA conta de pessoal (salário, bolsa, encargo, pró-labore), separada por par (com par no banco = espelho; sem par = na soma). Nunca o salário de uma pessoa."
+        }
+      },
+      "description": "Uma transação de qualquer fonte.",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "soma": {
+                "properties": {
+                  "na_soma": {
+                    "const": true
+                  }
+                },
+                "type": "object"
+              }
+            },
+            "type": "object"
+          },
+          "then": {
+            "properties": {
+              "soma": {
+                "properties": {
+                  "motivo_fora": {
+                    "const": null
+                  }
+                },
+                "type": "object"
+              }
+            },
+            "type": "object"
+          },
+          "else": {
+            "properties": {
+              "soma": {
+                "properties": {
+                  "motivo_fora": {
+                    "enum": [
+                      "transferencia_cartao",
+                      "entrada_pluggy_depois_do_corte",
+                      "descartado_na_conferencia",
+                      "removida_pelo_banco",
+                      "espelho_do_banco",
+                      "prevista",
+                      "antes_do_inicio_no_banco"
+                    ]
+                  }
+                },
+                "type": "object"
+              }
+            },
+            "type": "object"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "fonte": {
+                "enum": [
+                  "mercado_pago",
+                  "pluggy_conta",
+                  "pluggy_cartao"
+                ]
+              }
+            },
+            "type": "object"
+          },
+          "then": {
+            "properties": {
+              "situacao": {
+                "enum": [
+                  "pendente",
+                  "lancada",
+                  "removida"
+                ]
+              },
+              "ocorrido_em": {
+                "$ref": "#/$defs/instante"
+              },
+              "agregada": {
+                "const": false
+              }
+            },
+            "type": "object"
+          },
+          "else": {
+            "properties": {
+              "situacao": {
+                "enum": [
+                  "registrada",
+                  "prevista"
+                ]
+              },
+              "conta": {
+                "const": null
+              },
+              "ocorrido_em": {
+                "const": null
+              },
+              "bruto_cents": {
+                "const": null
+              },
+              "taxa_cents": {
+                "const": null
+              }
+            },
+            "type": "object"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "fonte": {
+                "const": "mercado_pago"
+              }
+            },
+            "type": "object"
+          },
+          "else": {
+            "properties": {
+              "bruto_cents": {
+                "const": null
+              },
+              "taxa_cents": {
+                "const": null
+              }
+            },
+            "type": "object"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "agregada": {
+                "const": true
+              }
+            },
+            "type": "object"
+          },
+          "then": {
+            "properties": {
+              "pessoa": {
+                "const": null
+              },
+              "conferencia": {
+                "properties": {
+                  "linha_da_planilha": {
+                    "const": null
+                  }
+                },
+                "type": "object"
+              }
+            },
+            "type": "object"
+          }
+        }
+      ]
+    },
+    "conta_do_banco": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "tipo",
+        "nome",
+        "saldo_cents",
+        "investido_cents",
+        "cartao",
+        "atualizado_pelo_banco_em"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id_opaco"
+        },
+        "tipo": {
+          "enum": [
+            "conta_corrente",
+            "cartao_credito"
+          ]
+        },
+        "nome": {
+          "type": "string",
+          "maxLength": 40,
+          "pattern": "^(?!.*\\d{8})(?!.*\\d{3}\\.\\d{3}\\.\\d{3}-?\\d{2})(?!.*\\d{2}\\.\\d{3}\\.\\d{3}/?\\d{4})(?!.*\\d{4,5}-\\d{4})(?!.*@)[^\\n\\r]*$",
+          "description": "marketingName/name do Pluggy ('Mercado Pago'). O número da conta e o CNPJ NÃO vão."
+        },
+        "saldo_cents": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Conta: balance (pode ser negativo). Cartão: a fatura em aberto (balance)."
+        },
+        "investido_cents": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "bankData.automaticallyInvestedBalance (rende sozinho no MP)."
+        },
+        "cartao": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "fatura_aberta_cents",
+                "limite_total_cents",
+                "limite_disponivel_cents",
+                "vencimento",
+                "pagamento_minimo_cents"
+              ],
+              "properties": {
+                "fatura_aberta_cents": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "limite_total_cents": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/$defs/centavos"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "limite_disponivel_cents": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "vencimento": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/$defs/data"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "pagamento_minimo_cents": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/$defs/centavos"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "atualizado_pelo_banco_em": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/instante"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "recebivel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "cliente",
+        "caso",
+        "origem",
+        "tipo_de_informacao",
+        "rotulo",
+        "valor_cents",
+        "ja_recebido_cents",
+        "vencimento",
+        "referencia_em",
+        "confianca",
+        "evidencias"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id_opaco"
+        },
+        "cliente": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "nome"
+          ],
+          "properties": {
+            "id": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/id_opaco"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "nome": {
+              "$ref": "#/$defs/nome_de_pessoa"
+            }
+          }
+        },
+        "caso": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/caso_curto"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "origem": {
+          "enum": [
+            "planilha_vencimento_sem_recebimento",
+            "contrato_ganho_sem_entrada",
+            "zapsign_assinado_sem_entrada",
+            "consulta_paga_sem_entrada",
+            "parcela_informada",
+            "drive_parcela_n_de_m",
+            "drive_pagamento_parcial"
+          ]
+        },
+        "tipo_de_informacao": {
+          "enum": [
+            "registrado",
+            "deducao"
+          ]
+        },
+        "rotulo": {
+          "type": "string",
+          "maxLength": 80,
+          "pattern": "^(?!.*\\d{8})(?!.*\\d{3}\\.\\d{3}\\.\\d{3}-?\\d{2})(?!.*\\d{2}\\.\\d{3}\\.\\d{3}/?\\d{4})(?!.*\\d{4,5}-\\d{4})(?!.*@)[^\\n\\r]*$"
+        },
+        "valor_cents": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/centavos"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ja_recebido_cents": {
+          "$ref": "#/$defs/centavos"
+        },
+        "vencimento": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/data"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "referencia_em": {
+          "$ref": "#/$defs/data"
+        },
+        "confianca": {
+          "enum": [
+            "certo",
+            "provavel",
+            "palpite"
+          ]
+        },
+        "evidencias": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 140,
+            "pattern": "^(?!.*\\d{8})(?!.*\\d{3}\\.\\d{3}\\.\\d{3}-?\\d{2})(?!.*\\d{2}\\.\\d{3}\\.\\d{3}/?\\d{4})(?!.*\\d{4,5}-\\d{4})(?!.*@)[^\\n\\r]*$"
+          },
+          "maxItems": 5,
+          "description": "Frases curtas do porquê."
+        }
+      },
+      "description": "Igual ao 1.x (mesma regra registrado × dedução), sem ficha, com o cliente e o caso por extenso.",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "origem": {
+                "enum": [
+                  "planilha_vencimento_sem_recebimento",
+                  "parcela_informada"
+                ]
+              }
+            },
+            "type": "object"
+          },
+          "then": {
+            "properties": {
+              "tipo_de_informacao": {
+                "const": "registrado"
+              },
+              "confianca": {
+                "const": "certo"
+              }
+            },
+            "type": "object"
+          },
+          "else": {
+            "properties": {
+              "tipo_de_informacao": {
+                "const": "deducao"
+              },
+              "confianca": {
+                "enum": [
+                  "provavel",
+                  "palpite"
+                ]
+              }
+            },
+            "type": "object"
+          }
+        }
+      ]
+    },
+    "contrato": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "tipo",
+        "situacao",
+        "criado_em",
+        "assinado_em",
+        "cliente",
+        "caso",
+        "valor_do_contrato_cents",
+        "valor_de",
+        "recebido_desde_a_assinatura_cents",
+        "ultima_entrada_em"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id_opaco"
+        },
+        "tipo": {
+          "enum": [
+            "contrato",
+            "procuracao",
+            "aditivo",
+            "outro"
+          ],
+          "description": "Pelo nome do documento (o nome em si não vai). Contrato pode vir como anexo (extra_docs) de procuração: o coletor olha o detalhe."
+        },
+        "situacao": {
+          "enum": [
+            "assinado",
+            "pendente",
+            "cancelado"
+          ]
+        },
+        "criado_em": {
+          "$ref": "#/$defs/instante"
+        },
+        "assinado_em": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/instante"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cliente": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "nome"
+          ],
+          "properties": {
+            "id": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/id_opaco"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "nome": {
+              "$ref": "#/$defs/nome_de_pessoa"
+            }
+          }
+        },
+        "caso": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/caso_curto"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "valor_do_contrato_cents": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/centavos"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "valor_de": {
+          "enum": [
+            "caso_hub",
+            null
+          ],
+          "description": "O ZapSign não tem valor: ele vem do caso do hub (value_cents)."
+        },
+        "recebido_desde_a_assinatura_cents": {
+          "$ref": "#/$defs/centavos"
+        },
+        "ultima_entrada_em": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/data"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "consulta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "caso_id",
+        "cliente",
+        "area",
+        "advogado",
+        "captacao",
+        "origem",
+        "caso_criado_em",
+        "consulta_paga_em",
+        "status_do_caso",
+        "pagamento"
+      ],
+      "properties": {
+        "caso_id": {
+          "$ref": "#/$defs/id_opaco"
+        },
+        "cliente": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "nome"
+          ],
+          "properties": {
+            "id": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/id_opaco"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "nome": {
+              "$ref": "#/$defs/nome_de_pessoa"
+            }
+          }
+        },
+        "area": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 60,
+          "pattern": "^(?!.*\\d{8})(?!.*\\d{3}\\.\\d{3}\\.\\d{3}-?\\d{2})(?!.*\\d{2}\\.\\d{3}\\.\\d{3}/?\\d{4})(?!.*\\d{4,5}-\\d{4})(?!.*@)[^\\n\\r]*$"
+        },
+        "advogado": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^(?!.*\\d)[^\\s@]{1,30}$"
+        },
+        "captacao": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 40,
+          "pattern": "^(?!.*\\d{8})(?!.*\\d{3}\\.\\d{3}\\.\\d{3}-?\\d{2})(?!.*\\d{2}\\.\\d{3}\\.\\d{3}/?\\d{4})(?!.*\\d{4,5}-\\d{4})(?!.*@)[^\\n\\r]*$"
+        },
+        "origem": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 40,
+          "pattern": "^(?!.*\\d{8})(?!.*\\d{3}\\.\\d{3}\\.\\d{3}-?\\d{2})(?!.*\\d{2}\\.\\d{3}\\.\\d{3}/?\\d{4})(?!.*\\d{4,5}-\\d{4})(?!.*@)[^\\n\\r]*$"
+        },
+        "caso_criado_em": {
+          "$ref": "#/$defs/instante"
+        },
+        "consulta_paga_em": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/instante"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status_do_caso": {
+          "enum": [
+            "open",
+            "won",
+            "lost"
+          ]
+        },
+        "pagamento": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "transacao_id",
+                "valor_cents",
+                "data",
+                "como_ligou"
+              ],
+              "properties": {
+                "transacao_id": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/$defs/id_opaco"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "valor_cents": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/$defs/centavos"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "data": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/$defs/data"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "como_ligou": {
+                  "enum": [
+                    "lancamento_com_contato",
+                    "documento_igual",
+                    "nome_exato_unico",
+                    "nome_parecido"
+                  ]
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "parcela_do_drive": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "grupo_id",
+        "cliente",
+        "tipo",
+        "forma",
+        "numero",
+        "de",
+        "valor_cents",
+        "total_cents",
+        "pago_em",
+        "mes_da_pasta"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id_opaco"
+        },
+        "grupo_id": {
+          "$ref": "#/$defs/id_opaco"
+        },
+        "cliente": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "nome"
+          ],
+          "properties": {
+            "id": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/id_opaco"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "nome": {
+              "$ref": "#/$defs/nome_de_pessoa"
+            }
+          }
+        },
+        "tipo": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 40,
+          "pattern": "^(?!.*\\d{8})(?!.*\\d{3}\\.\\d{3}\\.\\d{3}-?\\d{2})(?!.*\\d{2}\\.\\d{3}\\.\\d{3}/?\\d{4})(?!.*\\d{4,5}-\\d{4})(?!.*@)[^\\n\\r]*$",
+          "description": "Inicial, Êxito, Mensal… (segmento do nome)."
+        },
+        "forma": {
+          "enum": [
+            "n_de_m",
+            "pagamento_parcial",
+            "enesima_parcela"
+          ]
+        },
+        "numero": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "de": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "valor_cents": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/centavos"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "total_cents": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/centavos"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pago_em": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/data"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "mes_da_pasta": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/mes"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "cliente": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "nome",
+        "link_no_hub",
+        "casos",
+        "recebido_na_janela_cents",
+        "pagamentos",
+        "primeiro_pagamento_em",
+        "ultimo_pagamento_em"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id_opaco"
+        },
+        "nome": {
+          "type": "string",
+          "maxLength": 120,
+          "pattern": "^(?!.*\\d{8})(?!.*\\d{3}\\.\\d{3}\\.\\d{3}-?\\d{2})(?!.*\\d{2}\\.\\d{3}\\.\\d{3}/?\\d{4})(?!.*\\d{4,5}-\\d{4})(?!.*@)[^\\n\\r]*$"
+        },
+        "link_no_hub": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri",
+          "pattern": "^https://[^\\s]+/app/(contacts|leads)/[0-9a-f-]{36}$",
+          "description": "Página do contato no hub; quem abre precisa de login no hub."
+        },
+        "casos": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "area",
+              "status",
+              "valor_do_contrato_cents",
+              "ganho_em",
+              "consulta",
+              "consulta_paga_em",
+              "advogado",
+              "captacao",
+              "origem"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id_opaco"
+              },
+              "area": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 60,
+                "pattern": "^(?!.*\\d{8})(?!.*\\d{3}\\.\\d{3}\\.\\d{3}-?\\d{2})(?!.*\\d{2}\\.\\d{3}\\.\\d{3}/?\\d{4})(?!.*\\d{4,5}-\\d{4})(?!.*@)[^\\n\\r]*$"
+              },
+              "status": {
+                "enum": [
+                  "open",
+                  "won",
+                  "lost"
+                ]
+              },
+              "valor_do_contrato_cents": {
+                "oneOf": [
+                  {
+                    "$ref": "#/$defs/centavos"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "ganho_em": {
+                "oneOf": [
+                  {
+                    "$ref": "#/$defs/instante"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "consulta": {
+                "enum": [
+                  "paga",
+                  "gratis",
+                  "sem",
+                  null
+                ]
+              },
+              "consulta_paga_em": {
+                "oneOf": [
+                  {
+                    "$ref": "#/$defs/instante"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "advogado": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "pattern": "^(?!.*\\d)[^\\s@]{1,30}$"
+              },
+              "captacao": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 40,
+                "pattern": "^(?!.*\\d{8})(?!.*\\d{3}\\.\\d{3}\\.\\d{3}-?\\d{2})(?!.*\\d{2}\\.\\d{3}\\.\\d{3}/?\\d{4})(?!.*\\d{4,5}-\\d{4})(?!.*@)[^\\n\\r]*$"
+              },
+              "origem": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "maxLength": 40,
+                "pattern": "^(?!.*\\d{8})(?!.*\\d{3}\\.\\d{3}\\.\\d{3}-?\\d{2})(?!.*\\d{2}\\.\\d{3}\\.\\d{3}/?\\d{4})(?!.*\\d{4,5}-\\d{4})(?!.*@)[^\\n\\r]*$"
+              }
+            }
+          },
+          "maxItems": 20
+        },
+        "recebido_na_janela_cents": {
+          "$ref": "#/$defs/centavos"
+        },
+        "pagamentos": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "primeiro_pagamento_em": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/data"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ultimo_pagamento_em": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/data"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "resumo_mensal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mes",
+        "entradas_cents",
+        "despesas_cents",
+        "investimento_expansao_cents",
+        "demais_despesas_cents"
+      ],
+      "properties": {
+        "mes": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}$"
+        },
+        "entradas_cents": {
+          "type": "integer"
+        },
+        "despesas_cents": {
+          "type": "integer"
+        },
+        "investimento_expansao_cents": {
+          "type": "integer"
+        },
+        "demais_despesas_cents": {
+          "type": "integer"
+        }
+      }
+    },
+    "resumo_dos_lancamentos": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "por_status",
+        "rascunhos_por_idade",
+        "rascunho_mais_antigo_em",
+        "confirmados_ultimos_30d",
+        "escondidos_antes_do_inicio"
+      ],
+      "properties": {
+        "por_status": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "rascunho",
+            "confirmado",
+            "descartado"
+          ],
+          "properties": {
+            "rascunho": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "confirmado": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "descartado": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "rascunhos_por_idade": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "ate_3_dias",
+            "de_3_a_7_dias",
+            "mais_de_7_dias"
+          ],
+          "properties": {
+            "ate_3_dias": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "de_3_a_7_dias": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "mais_de_7_dias": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "rascunho_mais_antigo_em": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/instante"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "confirmados_ultimos_30d": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "escondidos_antes_do_inicio": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Os lançamentos antigos (antes de inicio_do_financeiro): escondidos, nunca apagados. Só contagem."
+        }
+      }
+    },
+    "conexao_do_banco": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provedor",
+        "conector",
+        "lida_em",
+        "falha_na_leitura",
+        "status",
+        "execution_status",
+        "erro_codigo",
+        "ultima_atualizacao_em",
+        "proxima_sincronizacao_em",
+        "consentimento_expira_em",
+        "produtos",
+        "precisa_reconectar",
+        "motivos",
+        "o_que_fazer"
+      ],
+      "properties": {
+        "provedor": {
+          "const": "pluggy"
+        },
+        "conector": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 60,
+          "description": "connector.name (hoje 'MeuPluggy')."
+        },
+        "lida_em": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/instante"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "falha_na_leitura": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 200,
+          "description": "Frase fixa quando o GET falhou nesta rodada; os outros campos vêm null."
+        },
+        "status": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 40,
+          "description": "item.status (UPDATED, UPDATING, LOGIN_ERROR, OUTDATED, WAITING_USER_INPUT…)."
+        },
+        "execution_status": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 60,
+          "description": "item.executionStatus (SUCCESS, PARTIAL_SUCCESS, ERROR…)."
+        },
+        "erro_codigo": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 60,
+          "description": "item.error.code. A mensagem do erro NÃO vai."
+        },
+        "ultima_atualizacao_em": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/instante"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "item.lastUpdatedAt — última vez que o Pluggy trouxe dado novo."
+        },
+        "proxima_sincronizacao_em": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/instante"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "item.nextAutoSyncAt. null = nenhuma atualização automática agendada."
+        },
+        "consentimento_expira_em": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/instante"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "item.consentExpiresAt."
+        },
+        "produtos": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "conta",
+            "cartao"
+          ],
+          "properties": {
+            "conta": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "atualizado",
+                    "ultima_atualizacao_em"
+                  ],
+                  "properties": {
+                    "atualizado": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ],
+                      "description": "statusDetail.<produto>.isUpdated"
+                    },
+                    "ultima_atualizacao_em": {
+                      "oneOf": [
+                        {
+                          "$ref": "#/$defs/instante"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  }
+                }
+              ],
+              "description": "null = o conector não informa a situação por produto (o MeuPluggy devolve statusDetail vazio, medido 16/10)."
+            },
+            "cartao": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "atualizado",
+                    "ultima_atualizacao_em"
+                  ],
+                  "properties": {
+                    "atualizado": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ],
+                      "description": "statusDetail.<produto>.isUpdated"
+                    },
+                    "ultima_atualizacao_em": {
+                      "oneOf": [
+                        {
+                          "$ref": "#/$defs/instante"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  }
+                }
+              ],
+              "description": "null = o conector não informa a situação por produto (o MeuPluggy devolve statusDetail vazio, medido 16/10)."
+            }
+          },
+          "description": "conta = statusDetail.accounts; cartao = statusDetail.creditCards."
+        },
+        "precisa_reconectar": {
+          "type": "boolean",
+          "description": "true quando qualquer motivo abaixo existe."
+        },
+        "motivos": {
+          "type": "array",
+          "maxItems": 6,
+          "items": {
+            "enum": [
+              "status_nao_updated",
+              "execucao_sem_sucesso",
+              "produto_desatualizado",
+              "sem_atualizacao_ha_36h",
+              "consentimento_vence_em_15_dias",
+              "leitura_falhou"
+            ]
+          },
+          "description": "Regras (16/10): status != UPDATED; executionStatus != SUCCESS; algum produto isUpdated = false; lastUpdatedAt há mais de 36 h; consentExpiresAt em menos de 15 dias."
+        },
+        "o_que_fazer": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 140,
+          "description": "'Reconectar o Mercado Pago em meu.pluggy.ai' quando precisa_reconectar; senão null."
+        }
+      }
+    },
+    "relatorio_por_grupo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "meses",
+        "total",
+        "por_captacao",
+        "por_advogado"
+      ],
+      "properties": {
+        "meses": {
+          "type": "array",
+          "maxItems": 4,
+          "items": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}$"
+          },
+          "description": "Os 4 meses do relatório, do mais novo para o mais velho: o mês de gerado_em (no fuso do escritório) e os 3 anteriores — a mesma régua do Caixa. por_mes de cada grupo vem nesta ordem."
+        },
+        "total": {
+          "$ref": "#/$defs/grupo_do_relatorio",
+          "description": "Tudo somado (nome = null). Tem de bater com a soma de cada lista e com as entradas da 4. Entradas no Caixa."
+        },
+        "por_captacao": {
+          "type": "array",
+          "maxItems": 60,
+          "items": {
+            "$ref": "#/$defs/grupo_do_relatorio"
+          },
+          "description": "Por captação = a PESSOA que trouxe o cliente (custom_fields.captacao do caso: Marcos, Diego, Tiago…). Caso com duas captações vira um grupo próprio 'A, B'. nome = null: sem captação."
+        },
+        "por_advogado": {
+          "type": "array",
+          "maxItems": 40,
+          "items": {
+            "$ref": "#/$defs/grupo_do_relatorio"
+          },
+          "description": "Por advogado responsável do caso: SÓ O PRIMEIRO NOME da conta em crm_leads.owner_user_id (casos novos) ou, nos antigos, de custom_fields.responsavel_pelo_processo. nome = null: sem advogado responsável."
+        },
+        "por_origem": {
+          "type": "array",
+          "maxItems": 60,
+          "items": {
+            "$ref": "#/$defs/grupo_do_relatorio"
+          },
+          "description": "OPCIONAL dentro do bloco. Por origem do cliente = o CANAL (custom_fields.origem_do_cliente: Instagram, Indicação…; sem caso, a coluna G 'meio' da 4. Entradas). nome = null: sem origem."
+        }
+      }
+    },
+    "grupo_do_relatorio": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "nome",
+        "por_mes",
+        "ultimos_3_meses",
+        "a_receber"
+      ],
+      "properties": {
+        "nome": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 40,
+          "description": "Como escrito na fonte (a primeira grafia vista; agrupa sem diferenciar maiúscula nem acento). Nunca nome de cliente: só captação, origem ou o primeiro nome do advogado. null = a linha 'Sem …' (o dinheiro que ainda não achou dono)."
+        },
+        "por_mes": {
+          "type": "array",
+          "maxItems": 4,
+          "items": {
+            "$ref": "#/$defs/periodo_do_grupo_no_mes"
+          },
+          "description": "Um item por mês de 'meses', na mesma ordem (mês sem entrada vem com zeros)."
+        },
+        "ultimos_3_meses": {
+          "$ref": "#/$defs/periodo_do_grupo",
+          "description": "Os 3 meses ANTERIORES ao atual (meses[1..3]) somados; clientes distintos nos 3 juntos (não é a soma dos meses)."
+        },
+        "a_receber": {
+          "$ref": "#/$defs/a_receber_do_grupo"
+        }
+      }
+    },
+    "periodo_do_grupo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "entradas_cents",
+        "pagamentos",
+        "clientes",
+        "com_caso_cents"
+      ],
+      "properties": {
+        "entradas_cents": {
+          "$ref": "#/$defs/centavos",
+          "description": "Linhas da 4. Entradas com DATA RECEBIMENTO no período (a régua do Caixa)."
+        },
+        "pagamentos": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Quantas linhas da 4. Entradas somaram."
+        },
+        "clientes": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Clientes distintos que pagaram (por cliente_id; linha sem cliente conta como um pagante à parte). O painel calcula o ticket médio = entradas_cents ÷ clientes."
+        },
+        "com_caso_cents": {
+          "$ref": "#/$defs/centavos",
+          "description": "Parte de entradas_cents cujo dono saiu do CASO do hub. O resto saiu da coluna da planilha (captação/origem) ou caiu no 'Sem …'. Mede a cobertura."
+        }
+      }
+    },
+    "periodo_do_grupo_no_mes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mes",
+        "entradas_cents",
+        "pagamentos",
+        "clientes",
+        "com_caso_cents"
+      ],
+      "properties": {
+        "mes": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}$"
+        },
+        "entradas_cents": {
+          "$ref": "#/$defs/centavos",
+          "description": "Linhas da 4. Entradas com DATA RECEBIMENTO no período (a régua do Caixa)."
+        },
+        "pagamentos": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Quantas linhas da 4. Entradas somaram."
+        },
+        "clientes": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Clientes distintos que pagaram (por cliente_id; linha sem cliente conta como um pagante à parte). O painel calcula o ticket médio = entradas_cents ÷ clientes."
+        },
+        "com_caso_cents": {
+          "$ref": "#/$defs/centavos",
+          "description": "Parte de entradas_cents cujo dono saiu do CASO do hub. O resto saiu da coluna da planilha (captação/origem) ou caiu no 'Sem …'. Mede a cobertura."
+        }
+      }
+    },
+    "a_receber_do_grupo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "registrado_cents",
+        "registrado_vencido_cents",
+        "deducao_cents",
+        "itens",
+        "itens_sem_valor"
+      ],
+      "description": "O que está em a_receber hoje, somado por grupo. Em aberto de cada item = valor_cents − ja_recebido_cents (nunca negativo). O dono vem do caso_id do recebível; sem caso_id, da mesma regra das entradas para o cliente.",
+      "properties": {
+        "registrado_cents": {
+          "$ref": "#/$defs/centavos",
+          "description": "Em aberto dos itens tipo_de_informacao = registrado (escrito numa fonte)."
+        },
+        "registrado_vencido_cents": {
+          "$ref": "#/$defs/centavos",
+          "description": "Parte de registrado_cents com vencimento ANTES do dia de gerado_em."
+        },
+        "deducao_cents": {
+          "$ref": "#/$defs/centavos",
+          "description": "Em aberto dos itens tipo_de_informacao = deducao (conferir antes de cobrar)."
+        },
+        "itens": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Quantos recebíveis entraram (com e sem valor)."
+        },
+        "itens_sem_valor": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Quantos vieram com valor_cents = null (contam no número, não na soma)."
+        }
+      }
+    }
+  }
+}

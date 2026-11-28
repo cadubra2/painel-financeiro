@@ -1,0 +1,6 @@
+data,valor,cliente,conta,tipo_de_entrada,area
+2026-11-03,3500.00,Cliente Exemplo Alves,Valor Inicial,contrato_inicial,Imobiliário
+2026-11-03,350.00,Cliente Exemplo Braga,Consulta,consulta,Educacional
+2026-11-05,1800.00,Cliente Exemplo Costa,Mensal,mensal,Administrativo
+2026-11-07,5200.00,Cliente Exemplo Duarte,Valor de êxito,exito,Imobiliário
+2026-11-28,2000.00,Cliente Exemplo Duarte,Parcela,parcela,Imobiliário

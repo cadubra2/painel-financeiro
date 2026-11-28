@@ -1,0 +1,1357 @@
+{
+  "versao_do_contrato": "1.6.0",
+  "gerado_em": "2026-10-16T02:05:00Z",
+  "fuso": "America/Fortaleza",
+  "parametros": {
+    "inicio_do_financeiro": "2026-09-29",
+    "mercado_pago_desde": "2026-10-14",
+    "janela_de": "2025-10-01",
+    "janela_ate": "2026-10-15",
+    "modo_do_grupo": "conciliacao"
+  },
+  "fontes": [
+    {
+      "id": "mercado_pago",
+      "nome": "Mercado Pago (entradas da conta)",
+      "situacao": "ok",
+      "ultima_leitura_em": "2026-10-16T02:00:00Z",
+      "ultimo_dado_em": "2026-10-15T23:37:00Z",
+      "esperado_a_cada_horas": 0.17,
+      "registros": 12,
+      "observacao": "Lido a cada 10 min pelo hub."
+    },
+    {
+      "id": "pluggy_conta",
+      "nome": "Pluggy · conta (saídas)",
+      "situacao": "parada",
+      "ultima_leitura_em": "2026-10-11T23:11:00Z",
+      "ultimo_dado_em": "2026-10-11T17:36:00Z",
+      "esperado_a_cada_horas": 24,
+      "registros": 9,
+      "observacao": "EXEMPLO: nada novo desde 11/10. Ver consentimento do item no Meu Pluggy."
+    },
+    {
+      "id": "pluggy_cartao",
+      "nome": "Pluggy · cartão de crédito",
+      "situacao": "parada",
+      "ultima_leitura_em": "2026-10-11T23:11:00Z",
+      "ultimo_dado_em": "2026-10-02T06:00:00Z",
+      "esperado_a_cada_horas": 24,
+      "registros": 4,
+      "observacao": "EXEMPLO: última compra no cartão em 02/10."
+    },
+    {
+      "id": "grupo_whatsapp",
+      "nome": "Grupo do Financeiro (comprovantes)",
+      "situacao": "ok",
+      "ultima_leitura_em": "2026-10-15T20:33:00Z",
+      "ultimo_dado_em": "2026-10-15T20:33:00Z",
+      "esperado_a_cada_horas": null,
+      "registros": 3,
+      "observacao": "Modo conciliação: guarda comprovante, não cria lançamento."
+    },
+    {
+      "id": "lancamentos_hub",
+      "nome": "Rascunhos do hub (Júlia)",
+      "situacao": "atrasada",
+      "ultima_leitura_em": "2026-10-16T02:00:00Z",
+      "ultimo_dado_em": "2026-09-07T04:03:00Z",
+      "esperado_a_cada_horas": 168,
+      "registros": 5,
+      "observacao": "EXEMPLO: nenhum rascunho confirmado desde o início; a conferência acontece na planilha."
+    },
+    {
+      "id": "planilha_entradas",
+      "nome": "Planilha · 4. Entradas",
+      "situacao": "ok",
+      "ultima_leitura_em": "2026-10-16T02:04:00Z",
+      "ultimo_dado_em": "2026-10-14",
+      "esperado_a_cada_horas": 168,
+      "registros": 6,
+      "observacao": null
+    },
+    {
+      "id": "planilha_saidas",
+      "nome": "Planilha · 5. Saídas",
+      "situacao": "ok",
+      "ultima_leitura_em": "2026-10-16T02:04:00Z",
+      "ultimo_dado_em": "2026-10-10",
+      "esperado_a_cada_horas": 168,
+      "registros": 5,
+      "observacao": null
+    },
+    {
+      "id": "planilha_obra",
+      "nome": "Planilha · 11. Obra",
+      "situacao": "ok",
+      "ultima_leitura_em": "2026-10-16T02:04:00Z",
+      "ultimo_dado_em": "2026-09-30",
+      "esperado_a_cada_horas": null,
+      "registros": 1,
+      "observacao": null
+    },
+    {
+      "id": "planilha_resumo",
+      "nome": "Planilha · BD_Painel_BI",
+      "situacao": "ok",
+      "ultima_leitura_em": "2026-10-16T02:04:00Z",
+      "ultimo_dado_em": "2026-10-01",
+      "esperado_a_cada_horas": null,
+      "registros": 4,
+      "observacao": null
+    },
+    {
+      "id": "casos_hub",
+      "nome": "Casos do hub (contrato e consulta)",
+      "situacao": "ok",
+      "ultima_leitura_em": "2026-10-16T02:00:00Z",
+      "ultimo_dado_em": "2026-10-15T21:10:00Z",
+      "esperado_a_cada_horas": null,
+      "registros": 3,
+      "observacao": "O hub é o CRM desde 15/10; antes disso o Moskit."
+    },
+    {
+      "id": "zapsign",
+      "nome": "ZapSign (contratos assinados)",
+      "situacao": "nao_configurada",
+      "ultima_leitura_em": null,
+      "ultimo_dado_em": null,
+      "esperado_a_cada_horas": null,
+      "registros": null,
+      "observacao": "Chega ao hub quando o ramo do ZapSign subir; até lá, o 'Ganho de contrato' do caso é o sinal."
+    },
+    {
+      "id": "moskit",
+      "nome": "Moskit (CRM antigo)",
+      "situacao": "nao_configurada",
+      "ultima_leitura_em": null,
+      "ultimo_dado_em": null,
+      "esperado_a_cada_horas": null,
+      "registros": null,
+      "observacao": "Fora do retrato: os casos vivos foram trazidos ao hub em 15/10."
+    },
+    {
+      "id": "astrea",
+      "nome": "Astrea (financeiro)",
+      "situacao": "nao_existe",
+      "ultima_leitura_em": null,
+      "ultimo_dado_em": null,
+      "esperado_a_cada_horas": null,
+      "registros": 0,
+      "observacao": "O financeiro do Astrea nunca foi usado (2 honorários e 3 entradas no backup)."
+    }
+  ],
+  "movimentos": [
+    {
+      "id": "mv_EXEMPLO0001",
+      "fonte": "mercado_pago",
+      "conta": "conta_corrente",
+      "data": "2026-10-15",
+      "data_no_caixa": "2026-10-15",
+      "direcao": "entrada",
+      "valor_cents": 35000,
+      "situacao": "lancada",
+      "natureza": "movimento",
+      "no_caixa": true,
+      "motivo_fora_do_caixa": null,
+      "operacao": "pix",
+      "pagador": {
+        "nome": "Fulana Exemplo de Tal",
+        "cliente_id": "cl_EXEMPLOAAAA",
+        "como_ligou": "documento_igual"
+      },
+      "estabelecimento": null,
+      "lancamento": {
+        "status": "rascunho",
+        "tipo": "receita",
+        "criado_em": "2026-10-15T14:00:00Z",
+        "revisado_em": null,
+        "tem_comprovante": true,
+        "captacao": "Tiago",
+        "tem_caso": false
+      },
+      "possivel_dobra_com": []
+    },
+    {
+      "id": "mv_EXEMPLO0002",
+      "fonte": "mercado_pago",
+      "conta": "conta_corrente",
+      "data": "2026-09-20",
+      "data_no_caixa": "2026-10-14",
+      "direcao": "entrada",
+      "valor_cents": 33257,
+      "situacao": "lancada",
+      "natureza": "movimento",
+      "no_caixa": true,
+      "motivo_fora_do_caixa": null,
+      "operacao": "cartao",
+      "pagador": {
+        "nome": null,
+        "cliente_id": null,
+        "como_ligou": null
+      },
+      "estabelecimento": null,
+      "lancamento": {
+        "status": "rascunho",
+        "tipo": "receita",
+        "criado_em": "2026-10-14T10:00:00Z",
+        "revisado_em": null,
+        "tem_comprovante": false,
+        "captacao": null,
+        "tem_caso": false
+      },
+      "possivel_dobra_com": []
+    },
+    {
+      "id": "mv_EXEMPLO0003",
+      "fonte": "pluggy",
+      "conta": "conta_corrente",
+      "data": "2026-10-05",
+      "data_no_caixa": "2026-10-05",
+      "direcao": "entrada",
+      "valor_cents": 150000,
+      "situacao": "lancada",
+      "natureza": "movimento",
+      "no_caixa": true,
+      "motivo_fora_do_caixa": null,
+      "operacao": "pix",
+      "pagador": {
+        "nome": "Beltrano Exemplo Souza",
+        "cliente_id": "cl_EXEMPLOBBBB",
+        "como_ligou": "nome_exato_unico"
+      },
+      "estabelecimento": null,
+      "lancamento": {
+        "status": "rascunho",
+        "tipo": "receita",
+        "criado_em": "2026-10-06T03:00:00Z",
+        "revisado_em": null,
+        "tem_comprovante": true,
+        "captacao": "Marcos",
+        "tem_caso": true
+      },
+      "possivel_dobra_com": [
+        "mv_EXEMPLO0004"
+      ]
+    },
+    {
+      "id": "mv_EXEMPLO0004",
+      "fonte": "pluggy",
+      "conta": "conta_corrente",
+      "data": "2026-10-05",
+      "data_no_caixa": "2026-10-05",
+      "direcao": "entrada",
+      "valor_cents": 150000,
+      "situacao": "lancada",
+      "natureza": "movimento",
+      "no_caixa": false,
+      "motivo_fora_do_caixa": "descartado_na_conferencia",
+      "operacao": "outro",
+      "pagador": {
+        "nome": null,
+        "cliente_id": null,
+        "como_ligou": null
+      },
+      "estabelecimento": null,
+      "lancamento": {
+        "status": "descartado",
+        "tipo": "receita",
+        "criado_em": "2026-10-06T03:00:00Z",
+        "revisado_em": "2026-10-14T19:00:00Z",
+        "tem_comprovante": false,
+        "captacao": null,
+        "tem_caso": false
+      },
+      "possivel_dobra_com": [
+        "mv_EXEMPLO0003"
+      ]
+    },
+    {
+      "id": "mv_EXEMPLO0005",
+      "fonte": "pluggy",
+      "conta": "conta_corrente",
+      "data": "2026-10-02",
+      "data_no_caixa": "2026-10-02",
+      "direcao": "saida",
+      "valor_cents": 21000,
+      "situacao": "lancada",
+      "natureza": "movimento",
+      "no_caixa": true,
+      "motivo_fora_do_caixa": null,
+      "operacao": "boleto",
+      "pagador": null,
+      "estabelecimento": null,
+      "lancamento": {
+        "status": "rascunho",
+        "tipo": "despesa",
+        "criado_em": "2026-10-03T03:00:00Z",
+        "revisado_em": null,
+        "tem_comprovante": false,
+        "captacao": null,
+        "tem_caso": false
+      },
+      "possivel_dobra_com": []
+    },
+    {
+      "id": "mv_EXEMPLO0006",
+      "fonte": "pluggy",
+      "conta": "cartao_credito",
+      "data": "2026-10-01",
+      "data_no_caixa": "2026-10-01",
+      "direcao": "saida",
+      "valor_cents": 9990,
+      "situacao": "pendente",
+      "natureza": "movimento",
+      "no_caixa": true,
+      "motivo_fora_do_caixa": null,
+      "operacao": "cartao",
+      "pagador": null,
+      "estabelecimento": "LOJA EXEMPLO LTDA",
+      "lancamento": null,
+      "possivel_dobra_com": []
+    },
+    {
+      "id": "mv_EXEMPLO0007",
+      "fonte": "pluggy",
+      "conta": "conta_corrente",
+      "data": "2026-10-08",
+      "data_no_caixa": "2026-10-08",
+      "direcao": "saida",
+      "valor_cents": 480000,
+      "situacao": "lancada",
+      "natureza": "transferencia_cartao",
+      "no_caixa": false,
+      "motivo_fora_do_caixa": "transferencia_cartao",
+      "operacao": "transferencia",
+      "pagador": null,
+      "estabelecimento": null,
+      "lancamento": null,
+      "possivel_dobra_com": []
+    }
+  ],
+  "planilha": {
+    "lida_em": "2026-10-16T02:04:00Z",
+    "entradas": [
+      {
+        "id": "pl_EXEMPLOE001",
+        "linha": 1501,
+        "vencimento": "2026-10-14",
+        "recebimento": "2026-10-14",
+        "plano": "Receita Operacional",
+        "conta": "Valor Inicial",
+        "area": "Imobiliário",
+        "captacao": "Marcos",
+        "meio": "Indicação de clientes",
+        "cliente": "Beltrano Exemplo Souza",
+        "cliente_id": "cl_EXEMPLOBBBB",
+        "banco": "Mercado Pago",
+        "produto": "Distrato",
+        "valor_cents": 150000
+      },
+      {
+        "id": "pl_EXEMPLOE002",
+        "linha": 1502,
+        "vencimento": "2026-10-10",
+        "recebimento": "2026-10-10",
+        "plano": "Outras receitas",
+        "conta": "Consultoria",
+        "area": "Educacional",
+        "captacao": "Tiago",
+        "meio": "Instagram",
+        "cliente": "Sicrana Exemplo Lima",
+        "cliente_id": "cl_EXEMPLOCCCC",
+        "banco": "Mercado Pago",
+        "produto": "Consulta",
+        "valor_cents": 33257
+      },
+      {
+        "id": "pl_EXEMPLOE003",
+        "linha": 1480,
+        "vencimento": "2026-09-30",
+        "recebimento": "2026-09-30",
+        "plano": "Receita Operacional",
+        "conta": "ALFA",
+        "area": "Soluções Médicas",
+        "captacao": "HR - Diego",
+        "meio": "Base de Clientes",
+        "cliente": "ALFA",
+        "cliente_id": null,
+        "banco": "Mercado Pago",
+        "produto": "ALFA Mercado Pago",
+        "valor_cents": 231845
+      },
+      {
+        "id": "pl_EXEMPLOE004",
+        "linha": 1460,
+        "vencimento": "2026-09-15",
+        "recebimento": "2026-09-15",
+        "plano": "Receita Operacional",
+        "conta": "Valor de êxito",
+        "area": "Administrativo",
+        "captacao": "Diego",
+        "meio": "Indicação de parceiros",
+        "cliente": "Fulano Exemplo Pereira",
+        "cliente_id": "cl_EXEMPLODDDD",
+        "banco": "Banco do Brasil",
+        "produto": "Remoção",
+        "valor_cents": 800000
+      },
+      {
+        "id": "pl_EXEMPLOE005",
+        "linha": 1600,
+        "vencimento": "2026-11-10",
+        "recebimento": null,
+        "plano": "Receita Operacional",
+        "conta": "Valor Inicial",
+        "area": "Imobiliário",
+        "captacao": "Marcos",
+        "meio": "Indicação de clientes",
+        "cliente": "Beltrano Exemplo Souza",
+        "cliente_id": "cl_EXEMPLOBBBB",
+        "banco": "Mercado Pago",
+        "produto": "Distrato",
+        "valor_cents": 150000
+      },
+      {
+        "id": "pl_EXEMPLOE006",
+        "linha": 1599,
+        "vencimento": "2026-10-01",
+        "recebimento": null,
+        "plano": "Receita Operacional",
+        "conta": "Mensal",
+        "area": "Administrativo",
+        "captacao": "Diego",
+        "meio": "Base de Clientes",
+        "cliente": "Fulano Exemplo Pereira",
+        "cliente_id": "cl_EXEMPLODDDD",
+        "banco": "Banco do Brasil",
+        "produto": "Assessoria mensal",
+        "valor_cents": 120000
+      }
+    ],
+    "saidas": [
+      {
+        "id": "pl_EXEMPLOS001",
+        "linha": 1270,
+        "vencimento": "2026-10-05",
+        "pagamento": "2026-10-05",
+        "tipo_documento": "PIX",
+        "plano": "CO__Custos_Operacionais",
+        "conta": "Moskit",
+        "tipo": "Fixo",
+        "banco": "Mercado Pago",
+        "operacional": true,
+        "valor_cents": 45000,
+        "agregada": false
+      },
+      {
+        "id": "pl_EXEMPLOS002",
+        "linha": null,
+        "vencimento": "2026-10-05",
+        "pagamento": "2026-10-05",
+        "tipo_documento": null,
+        "plano": "CO__Custos_com_Pessoal_Salários",
+        "conta": "CO - Salários",
+        "tipo": "Fixo",
+        "banco": null,
+        "operacional": true,
+        "valor_cents": 2500000,
+        "agregada": true
+      },
+      {
+        "id": "pl_EXEMPLOS003",
+        "linha": 1272,
+        "vencimento": "2026-10-10",
+        "pagamento": "2026-10-10",
+        "tipo_documento": "Transferência",
+        "plano": "CO - Custos com Aluguéis",
+        "conta": "Aluguel",
+        "tipo": "Fixo",
+        "banco": "Banco do Brasil",
+        "operacional": true,
+        "valor_cents": 600000,
+        "agregada": false
+      },
+      {
+        "id": "pl_EXEMPLOS004",
+        "linha": 1275,
+        "vencimento": "2026-10-01",
+        "pagamento": "2026-11-07",
+        "tipo_documento": "Fatura",
+        "plano": "DA - Outras Despesas",
+        "conta": "Marketing",
+        "tipo": "Variável",
+        "banco": "Mercado Pago",
+        "operacional": true,
+        "valor_cents": 30000,
+        "agregada": false
+      },
+      {
+        "id": "pl_EXEMPLOS005",
+        "linha": 1201,
+        "vencimento": "2026-09-05",
+        "pagamento": "2026-09-05",
+        "tipo_documento": "PIX",
+        "plano": "CO__Custos_Operacionais",
+        "conta": "Moskit",
+        "tipo": "Fixo",
+        "banco": "Mercado Pago",
+        "operacional": true,
+        "valor_cents": 45000,
+        "agregada": false
+      }
+    ],
+    "obra": [
+      {
+        "id": "pl_EXEMPLOO001",
+        "linha": 540,
+        "compra": "2026-09-30",
+        "pagamento": "2026-11-07",
+        "forma": "Cartão de Crédito",
+        "grupo": "Mobília",
+        "banco": "Cartão Tiago",
+        "valor_cents": 125000
+      }
+    ],
+    "resumo_mensal": [
+      {
+        "mes": "2026-07",
+        "entradas_cents": 9800000,
+        "despesas_cents": 7200000,
+        "investimento_expansao_cents": 900000,
+        "demais_despesas_cents": 6300000
+      },
+      {
+        "mes": "2026-08",
+        "entradas_cents": 10400000,
+        "despesas_cents": 7900000,
+        "investimento_expansao_cents": 1000000,
+        "demais_despesas_cents": 6900000
+      },
+      {
+        "mes": "2026-09",
+        "entradas_cents": 8700000,
+        "despesas_cents": 8100000,
+        "investimento_expansao_cents": 870000,
+        "demais_despesas_cents": 7230000
+      },
+      {
+        "mes": "2026-10",
+        "entradas_cents": 3100000,
+        "despesas_cents": 3400000,
+        "investimento_expansao_cents": 310000,
+        "demais_despesas_cents": 3090000
+      }
+    ]
+  },
+  "lancamentos": {
+    "por_status": {
+      "rascunho": 5,
+      "confirmado": 0,
+      "descartado": 1
+    },
+    "rascunhos_por_idade": {
+      "ate_3_dias": 2,
+      "de_3_a_7_dias": 0,
+      "mais_de_7_dias": 3
+    },
+    "rascunho_mais_antigo_em": "2026-10-03T03:00:00Z",
+    "confirmados_ultimos_30d": 0,
+    "escondidos_antes_do_inicio": 77
+  },
+  "avisos_abertos": [
+    {
+      "tipo": "fin_comprovante_sem_par",
+      "quantidade": 4,
+      "mais_antigo_em": "2026-10-01T15:00:00Z"
+    },
+    {
+      "tipo": "fin_planilha_conferencia",
+      "quantidade": 1,
+      "mais_antigo_em": "2026-10-15T01:00:00Z"
+    }
+  ],
+  "clientes": [
+    {
+      "id": "cl_EXEMPLOAAAA",
+      "nome": "Fulana Exemplo de Tal",
+      "telefone_final": "0001",
+      "casos": [
+        {
+          "id": "cs_EXEMPLO0A01",
+          "area": "Educacional",
+          "status": "open",
+          "valor_do_contrato_cents": null,
+          "ganho_em": null,
+          "consulta": "paga",
+          "consulta_paga_em": "2026-10-14T13:00:00Z",
+          "responsavel": "Advogado Exemplo 1",
+          "captacao": "Tiago"
+        }
+      ],
+      "recebido_na_janela_cents": 35000,
+      "ultimo_pagamento_em": "2026-10-15",
+      "link_no_hub": "https://hub.exemplo.invalid/app/contatos/EXEMPLO"
+    },
+    {
+      "id": "cl_EXEMPLOBBBB",
+      "nome": "Beltrano Exemplo Souza",
+      "telefone_final": "0002",
+      "casos": [
+        {
+          "id": "cs_EXEMPLO0B01",
+          "area": "Imobiliário",
+          "status": "won",
+          "valor_do_contrato_cents": 450000,
+          "ganho_em": "2026-10-01T18:00:00Z",
+          "consulta": "paga",
+          "consulta_paga_em": null,
+          "responsavel": "Advogado Exemplo 2",
+          "captacao": "Marcos"
+        }
+      ],
+      "recebido_na_janela_cents": 150000,
+      "ultimo_pagamento_em": "2026-10-05",
+      "link_no_hub": null
+    },
+    {
+      "id": "cl_EXEMPLOCCCC",
+      "nome": "Sicrana Exemplo Lima",
+      "telefone_final": null,
+      "casos": [
+        {
+          "id": "cs_EXEMPLO0C01",
+          "area": "Educacional",
+          "status": "won",
+          "valor_do_contrato_cents": 300000,
+          "ganho_em": "2026-09-10T18:00:00Z",
+          "consulta": "paga",
+          "consulta_paga_em": "2026-09-01T12:00:00Z",
+          "responsavel": "Advogado Exemplo 1",
+          "captacao": "Tiago"
+        }
+      ],
+      "recebido_na_janela_cents": 33257,
+      "ultimo_pagamento_em": "2026-10-10",
+      "link_no_hub": null
+    },
+    {
+      "id": "cl_EXEMPLODDDD",
+      "nome": "Fulano Exemplo Pereira",
+      "telefone_final": "0004",
+      "casos": [],
+      "recebido_na_janela_cents": 800000,
+      "ultimo_pagamento_em": "2026-09-15",
+      "link_no_hub": null
+    }
+  ],
+  "a_receber": [
+    {
+      "id": "ar_EXEMPLO0001",
+      "cliente_id": "cl_EXEMPLODDDD",
+      "caso_id": null,
+      "origem": "planilha_vencimento_sem_recebimento",
+      "tipo_de_informacao": "registrado",
+      "rotulo": "Mensal · Administrativo",
+      "valor_cents": 120000,
+      "ja_recebido_cents": 0,
+      "vencimento": "2026-10-01",
+      "referencia_em": "2026-10-01",
+      "confianca": "certo",
+      "evidencias": [
+        "Linha 1599 da 4. Entradas: vencimento 01/10 sem data de recebimento"
+      ],
+      "ficha": {
+        "cliente_no_hub": "contato_do_item",
+        "telefone_final": "4321",
+        "ultimo_contato_em": "2026-10-14T18:22:05Z",
+        "ultima_mensagem_do_cliente_em": "2026-10-12T13:01:40Z",
+        "caso_link_no_hub": "https://hub.exemplo.invalid/app/leads/00000000-0000-4000-8000-000000000001",
+        "caso_escolhido_por": "ganho_mais_recente",
+        "caso_status": "won",
+        "dados_de": "caso",
+        "advogado": "Fulano",
+        "area": "Previdenciário",
+        "origem": "Instagram",
+        "captacao": "Marcos",
+        "contrato_em": "2026-09-02",
+        "consulta_paga_em": "2026-08-20"
+      }
+    },
+    {
+      "id": "ar_EXEMPLO0002",
+      "cliente_id": "cl_EXEMPLOBBBB",
+      "caso_id": "cs_EXEMPLO0B01",
+      "origem": "contrato_ganho_sem_entrada",
+      "tipo_de_informacao": "deducao",
+      "rotulo": "Valor inicial · Imobiliário",
+      "valor_cents": 450000,
+      "ja_recebido_cents": 150000,
+      "vencimento": null,
+      "referencia_em": "2026-10-01",
+      "confianca": "provavel",
+      "evidencias": [
+        "Caso ganho em 01/10 com contrato de R$ 4.500,00",
+        "R$ 1.500,00 ligados ao cliente desde então"
+      ],
+      "ficha": {
+        "cliente_no_hub": "contato_do_item",
+        "telefone_final": "1188",
+        "ultimo_contato_em": "2026-10-14T18:22:05Z",
+        "ultima_mensagem_do_cliente_em": "2026-10-12T13:01:40Z",
+        "caso_link_no_hub": "https://hub.exemplo.invalid/app/leads/00000000-0000-4000-8000-000000000002",
+        "caso_escolhido_por": "caso_do_item",
+        "caso_status": "won",
+        "dados_de": "caso",
+        "advogado": "Beltrana",
+        "area": "Imobiliário",
+        "origem": "Google",
+        "captacao": "Tiago",
+        "contrato_em": "2026-09-02",
+        "consulta_paga_em": "2026-08-20"
+      }
+    },
+    {
+      "id": "ar_EXEMPLO0003",
+      "cliente_id": "cl_EXEMPLOBBBB",
+      "caso_id": "cs_EXEMPLO0B01",
+      "origem": "planilha_vencimento_sem_recebimento",
+      "tipo_de_informacao": "registrado",
+      "rotulo": "Valor inicial · Imobiliário (2ª parcela)",
+      "valor_cents": 150000,
+      "ja_recebido_cents": 0,
+      "vencimento": "2026-11-10",
+      "referencia_em": "2026-11-10",
+      "confianca": "certo",
+      "evidencias": [
+        "Linha 1600 da 4. Entradas: vence 10/11"
+      ],
+      "ficha": {
+        "cliente_no_hub": "sem_contato",
+        "telefone_final": null,
+        "ultimo_contato_em": null,
+        "ultima_mensagem_do_cliente_em": null,
+        "caso_link_no_hub": null,
+        "caso_escolhido_por": null,
+        "caso_status": null,
+        "dados_de": "planilha",
+        "advogado": null,
+        "area": "Trabalhista",
+        "origem": "Indicação",
+        "captacao": "Diego",
+        "contrato_em": null,
+        "consulta_paga_em": null
+      }
+    },
+    {
+      "id": "ar_EXEMPLO0004",
+      "cliente_id": "cl_EXEMPLOAAAA",
+      "caso_id": "cs_EXEMPLO0A01",
+      "origem": "consulta_paga_sem_entrada",
+      "tipo_de_informacao": "deducao",
+      "rotulo": "Consulta paga",
+      "valor_cents": null,
+      "ja_recebido_cents": 35000,
+      "vencimento": null,
+      "referencia_em": "2026-10-14",
+      "confianca": "palpite",
+      "evidencias": [
+        "Caso marcado como consulta paga em 14/10",
+        "Há um Pix de R$ 350,00 do mesmo documento em 15/10: provavelmente já pago"
+      ],
+      "ficha": null
+    }
+  ],
+  "por_captacao_e_advogado": {
+    "meses": [
+      "2026-10",
+      "2026-09",
+      "2026-08",
+      "2026-07"
+    ],
+    "total": {
+      "nome": null,
+      "por_mes": [
+        {
+          "mes": "2026-10",
+          "entradas_cents": 183257,
+          "pagamentos": 2,
+          "clientes": 2,
+          "com_caso_cents": 183257
+        },
+        {
+          "mes": "2026-09",
+          "entradas_cents": 1031845,
+          "pagamentos": 2,
+          "clientes": 2,
+          "com_caso_cents": 0
+        },
+        {
+          "mes": "2026-08",
+          "entradas_cents": 0,
+          "pagamentos": 0,
+          "clientes": 0,
+          "com_caso_cents": 0
+        },
+        {
+          "mes": "2026-07",
+          "entradas_cents": 0,
+          "pagamentos": 0,
+          "clientes": 0,
+          "com_caso_cents": 0
+        }
+      ],
+      "ultimos_3_meses": {
+        "entradas_cents": 1031845,
+        "pagamentos": 2,
+        "clientes": 2,
+        "com_caso_cents": 0
+      },
+      "a_receber": {
+        "registrado_cents": 270000,
+        "registrado_vencido_cents": 120000,
+        "deducao_cents": 300000,
+        "itens": 4,
+        "itens_sem_valor": 1
+      }
+    },
+    "por_captacao": [
+      {
+        "nome": "Marcos",
+        "por_mes": [
+          {
+            "mes": "2026-10",
+            "entradas_cents": 150000,
+            "pagamentos": 1,
+            "clientes": 1,
+            "com_caso_cents": 150000
+          },
+          {
+            "mes": "2026-09",
+            "entradas_cents": 0,
+            "pagamentos": 0,
+            "clientes": 0,
+            "com_caso_cents": 0
+          },
+          {
+            "mes": "2026-08",
+            "entradas_cents": 0,
+            "pagamentos": 0,
+            "clientes": 0,
+            "com_caso_cents": 0
+          },
+          {
+            "mes": "2026-07",
+            "entradas_cents": 0,
+            "pagamentos": 0,
+            "clientes": 0,
+            "com_caso_cents": 0
+          }
+        ],
+        "ultimos_3_meses": {
+          "entradas_cents": 0,
+          "pagamentos": 0,
+          "clientes": 0,
+          "com_caso_cents": 0
+        },
+        "a_receber": {
+          "registrado_cents": 150000,
+          "registrado_vencido_cents": 0,
+          "deducao_cents": 300000,
+          "itens": 2,
+          "itens_sem_valor": 0
+        }
+      },
+      {
+        "nome": "Tiago",
+        "por_mes": [
+          {
+            "mes": "2026-10",
+            "entradas_cents": 33257,
+            "pagamentos": 1,
+            "clientes": 1,
+            "com_caso_cents": 33257
+          },
+          {
+            "mes": "2026-09",
+            "entradas_cents": 0,
+            "pagamentos": 0,
+            "clientes": 0,
+            "com_caso_cents": 0
+          },
+          {
+            "mes": "2026-08",
+            "entradas_cents": 0,
+            "pagamentos": 0,
+            "clientes": 0,
+            "com_caso_cents": 0
+          },
+          {
+            "mes": "2026-07",
+            "entradas_cents": 0,
+            "pagamentos": 0,
+            "clientes": 0,
+            "com_caso_cents": 0
+          }
+        ],
+        "ultimos_3_meses": {
+          "entradas_cents": 0,
+          "pagamentos": 0,
+          "clientes": 0,
+          "com_caso_cents": 0
+        },
+        "a_receber": {
+          "registrado_cents": 0,
+          "registrado_vencido_cents": 0,
+          "deducao_cents": 0,
+          "itens": 1,
+          "itens_sem_valor": 1
+        }
+      },
+      {
+        "nome": "Diego",
+        "por_mes": [
+          {
+            "mes": "2026-10",
+            "entradas_cents": 0,
+            "pagamentos": 0,
+            "clientes": 0,
+            "com_caso_cents": 0
+          },
+          {
+            "mes": "2026-09",
+            "entradas_cents": 800000,
+            "pagamentos": 1,
+            "clientes": 1,
+            "com_caso_cents": 0
+          },
+          {
+            "mes": "2026-08",
+            "entradas_cents": 0,
+            "pagamentos": 0,
+            "clientes": 0,
+            "com_caso_cents": 0
+          },
+          {
+            "mes": "2026-07",
+            "entradas_cents": 0,
+            "pagamentos": 0,
+            "clientes": 0,
+            "com_caso_cents": 0
+          }
+        ],
+        "ultimos_3_meses": {
+          "entradas_cents": 800000,
+          "pagamentos": 1,
+          "clientes": 1,
+          "com_caso_cents": 0
+        },
+        "a_receber": {
+          "registrado_cents": 120000,
+          "registrado_vencido_cents": 120000,
+          "deducao_cents": 0,
+          "itens": 1,
+          "itens_sem_valor": 0
+        }
+      },
+      {
+        "nome": "HR - Diego",
+        "por_mes": [
+          {
+            "mes": "2026-10",
+            "entradas_cents": 0,
+            "pagamentos": 0,
+            "clientes": 0,
+            "com_caso_cents": 0
+          },
+          {
+            "mes": "2026-09",
+            "entradas_cents": 231845,
+            "pagamentos": 1,
+            "clientes": 1,
+            "com_caso_cents": 0
+          },
+          {
+            "mes": "2026-08",
+            "entradas_cents": 0,
+            "pagamentos": 0,
+            "clientes": 0,
+            "com_caso_cents": 0
+          },
+          {
+            "mes": "2026-07",
+            "entradas_cents": 0,
+            "pagamentos": 0,
+            "clientes": 0,
+            "com_caso_cents": 0
+          }
+        ],
+        "ultimos_3_meses": {
+          "entradas_cents": 231845,
+          "pagamentos": 1,
+          "clientes": 1,
+          "com_caso_cents": 0
+        },
+        "a_receber": {
+          "registrado_cents": 0,
+          "registrado_vencido_cents": 0,
+          "deducao_cents": 0,
+          "itens": 0,
+          "itens_sem_valor": 0
+        }
+      }
+    ],
+    "por_advogado": [
+      {
+        "nome": "Exemplo 2",
+        "por_mes": [
+          {
+            "mes": "2026-10",
+            "entradas_cents": 150000,
+            "pagamentos": 1,
+            "clientes": 1,
+            "com_caso_cents": 150000
+          },
+          {
+            "mes": "2026-09",
+            "entradas_cents": 0,
+            "pagamentos": 0,
+            "clientes": 0,
+            "com_caso_cents": 0
+          },
+          {
+            "mes": "2026-08",
+            "entradas_cents": 0,
+            "pagamentos": 0,
+            "clientes": 0,
+            "com_caso_cents": 0
+          },
+          {
+            "mes": "2026-07",
+            "entradas_cents": 0,
+            "pagamentos": 0,
+            "clientes": 0,
+            "com_caso_cents": 0
+          }
+        ],
+        "ultimos_3_meses": {
+          "entradas_cents": 0,
+          "pagamentos": 0,
+          "clientes": 0,
+          "com_caso_cents": 0
+        },
+        "a_receber": {
+          "registrado_cents": 150000,
+          "registrado_vencido_cents": 0,
+          "deducao_cents": 300000,
+          "itens": 2,
+          "itens_sem_valor": 0
+        }
+      },
+      {
+        "nome": "Exemplo 1",
+        "por_mes": [
+          {
+            "mes": "2026-10",
+            "entradas_cents": 33257,
+            "pagamentos": 1,
+            "clientes": 1,
+            "com_caso_cents": 33257
+          },
+          {
+            "mes": "2026-09",
+            "entradas_cents": 0,
+            "pagamentos": 0,
+            "clientes": 0,
+            "com_caso_cents": 0
+          },
+          {
+            "mes": "2026-08",
+            "entradas_cents": 0,
+            "pagamentos": 0,
+            "clientes": 0,
+            "com_caso_cents": 0
+          },
+          {
+            "mes": "2026-07",
+            "entradas_cents": 0,
+            "pagamentos": 0,
+            "clientes": 0,
+            "com_caso_cents": 0
+          }
+        ],
+        "ultimos_3_meses": {
+          "entradas_cents": 0,
+          "pagamentos": 0,
+          "clientes": 0,
+          "com_caso_cents": 0
+        },
+        "a_receber": {
+          "registrado_cents": 0,
+          "registrado_vencido_cents": 0,
+          "deducao_cents": 0,
+          "itens": 1,
+          "itens_sem_valor": 1
+        }
+      },
+      {
+        "nome": null,
+        "por_mes": [
+          {
+            "mes": "2026-10",
+            "entradas_cents": 0,
+            "pagamentos": 0,
+            "clientes": 0,
+            "com_caso_cents": 0
+          },
+          {
+            "mes": "2026-09",
+            "entradas_cents": 1031845,
+            "pagamentos": 2,
+            "clientes": 2,
+            "com_caso_cents": 0
+          },
+          {
+            "mes": "2026-08",
+            "entradas_cents": 0,
+            "pagamentos": 0,
+            "clientes": 0,
+            "com_caso_cents": 0
+          },
+          {
+            "mes": "2026-07",
+            "entradas_cents": 0,
+            "pagamentos": 0,
+            "clientes": 0,
+            "com_caso_cents": 0
+          }
+        ],
+        "ultimos_3_meses": {
+          "entradas_cents": 1031845,
+          "pagamentos": 2,
+          "clientes": 2,
+          "com_caso_cents": 0
+        },
+        "a_receber": {
+          "registrado_cents": 120000,
+          "registrado_vencido_cents": 120000,
+          "deducao_cents": 0,
+          "itens": 1,
+          "itens_sem_valor": 0
+        }
+      }
+    ],
+    "por_origem": [
+      {
+        "nome": "Indicação de clientes",
+        "por_mes": [
+          {
+            "mes": "2026-10",
+            "entradas_cents": 150000,
+            "pagamentos": 1,
+            "clientes": 1,
+            "com_caso_cents": 150000
+          },
+          {
+            "mes": "2026-09",
+            "entradas_cents": 0,
+            "pagamentos": 0,
+            "clientes": 0,
+            "com_caso_cents": 0
+          },
+          {
+            "mes": "2026-08",
+            "entradas_cents": 0,
+            "pagamentos": 0,
+            "clientes": 0,
+            "com_caso_cents": 0
+          },
+          {
+            "mes": "2026-07",
+            "entradas_cents": 0,
+            "pagamentos": 0,
+            "clientes": 0,
+            "com_caso_cents": 0
+          }
+        ],
+        "ultimos_3_meses": {
+          "entradas_cents": 0,
+          "pagamentos": 0,
+          "clientes": 0,
+          "com_caso_cents": 0
+        },
+        "a_receber": {
+          "registrado_cents": 150000,
+          "registrado_vencido_cents": 0,
+          "deducao_cents": 300000,
+          "itens": 2,
+          "itens_sem_valor": 0
+        }
+      },
+      {
+        "nome": "Instagram",
+        "por_mes": [
+          {
+            "mes": "2026-10",
+            "entradas_cents": 33257,
+            "pagamentos": 1,
+            "clientes": 1,
+            "com_caso_cents": 33257
+          },
+          {
+            "mes": "2026-09",
+            "entradas_cents": 0,
+            "pagamentos": 0,
+            "clientes": 0,
+            "com_caso_cents": 0
+          },
+          {
+            "mes": "2026-08",
+            "entradas_cents": 0,
+            "pagamentos": 0,
+            "clientes": 0,
+            "com_caso_cents": 0
+          },
+          {
+            "mes": "2026-07",
+            "entradas_cents": 0,
+            "pagamentos": 0,
+            "clientes": 0,
+            "com_caso_cents": 0
+          }
+        ],
+        "ultimos_3_meses": {
+          "entradas_cents": 0,
+          "pagamentos": 0,
+          "clientes": 0,
+          "com_caso_cents": 0
+        },
+        "a_receber": {
+          "registrado_cents": 0,
+          "registrado_vencido_cents": 0,
+          "deducao_cents": 0,
+          "itens": 1,
+          "itens_sem_valor": 1
+        }
+      },
+      {
+        "nome": "Base de Clientes",
+        "por_mes": [
+          {
+            "mes": "2026-10",
+            "entradas_cents": 0,
+            "pagamentos": 0,
+            "clientes": 0,
+            "com_caso_cents": 0
+          },
+          {
+            "mes": "2026-09",
+            "entradas_cents": 231845,
+            "pagamentos": 1,
+            "clientes": 1,
+            "com_caso_cents": 0
+          },
+          {
+            "mes": "2026-08",
+            "entradas_cents": 0,
+            "pagamentos": 0,
+            "clientes": 0,
+            "com_caso_cents": 0
+          },
+          {
+            "mes": "2026-07",
+            "entradas_cents": 0,
+            "pagamentos": 0,
+            "clientes": 0,
+            "com_caso_cents": 0
+          }
+        ],
+        "ultimos_3_meses": {
+          "entradas_cents": 231845,
+          "pagamentos": 1,
+          "clientes": 1,
+          "com_caso_cents": 0
+        },
+        "a_receber": {
+          "registrado_cents": 120000,
+          "registrado_vencido_cents": 120000,
+          "deducao_cents": 0,
+          "itens": 1,
+          "itens_sem_valor": 0
+        }
+      },
+      {
+        "nome": "Indicação de parceiros",
+        "por_mes": [
+          {
+            "mes": "2026-10",
+            "entradas_cents": 0,
+            "pagamentos": 0,
+            "clientes": 0,
+            "com_caso_cents": 0
+          },
+          {
+            "mes": "2026-09",
+            "entradas_cents": 800000,
+            "pagamentos": 1,
+            "clientes": 1,
+            "com_caso_cents": 0
+          },
+          {
+            "mes": "2026-08",
+            "entradas_cents": 0,
+            "pagamentos": 0,
+            "clientes": 0,
+            "com_caso_cents": 0
+          },
+          {
+            "mes": "2026-07",
+            "entradas_cents": 0,
+            "pagamentos": 0,
+            "clientes": 0,
+            "com_caso_cents": 0
+          }
+        ],
+        "ultimos_3_meses": {
+          "entradas_cents": 800000,
+          "pagamentos": 1,
+          "clientes": 1,
+          "com_caso_cents": 0
+        },
+        "a_receber": {
+          "registrado_cents": 0,
+          "registrado_vencido_cents": 0,
+          "deducao_cents": 0,
+          "itens": 0,
+          "itens_sem_valor": 0
+        }
+      }
+    ]
+  },
+  "lacunas": [
+    {
+      "codigo": "sem_registro_de_divida",
+      "gravidade": "grave",
+      "texto": "Nenhuma fonte registra quanto cada cliente deve e quando vence: a planilha só anota o que já entrou.",
+      "o_que_fazer": "Lançar as parcelas futuras na 4. Entradas com a DATA VENCIMENTO e a DATA RECEBIMENTO em branco."
+    },
+    {
+      "codigo": "pluggy_parado",
+      "gravidade": "grave",
+      "texto": "O extrato do Pluggy não traz nada novo desde 11/10 (cartão desde 02/10).",
+      "o_que_fazer": "Abrir o Meu Pluggy e renovar a conexão do Mercado Pago."
+    },
+    {
+      "codigo": "rascunhos_sem_conferencia",
+      "gravidade": "atencao",
+      "texto": "Nenhum rascunho do hub foi confirmado desde 29/09: a conferência acontece só na planilha.",
+      "o_que_fazer": "Decidir se a Júlia confirma no hub ou se o painel ignora o status do rascunho."
+    },
+    {
+      "codigo": "pagador_sem_nome_no_mp",
+      "gravidade": "info",
+      "texto": "O Mercado Pago quase nunca traz o nome de quem pagou; a ligação ao cliente depende do documento.",
+      "o_que_fazer": null
+    }
+  ]
+}

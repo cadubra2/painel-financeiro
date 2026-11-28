@@ -1,0 +1,2866 @@
+{
+  "versao_do_contrato": "2.0.0",
+  "gerado_em": "2026-10-16T19:55:09Z",
+  "fuso": "America/Fortaleza",
+  "coletor": {
+    "versao": "10",
+    "intervalo_minutos": 2,
+    "rodada_ms": 7400
+  },
+  "pacote": {
+    "rodada_id": "r20261016T195509Z",
+    "parte": 1,
+    "de": 1,
+    "conteudo_sha256": "000000000000000000000000000000000000000000000000000000000000000a"
+  },
+  "parametros": {
+    "inicio_do_financeiro": "2026-09-29",
+    "mercado_pago_desde": "2026-10-14",
+    "janela_de": "2025-10-01",
+    "janela_ate": "2026-10-16",
+    "previstas_ate": "2028-10-16",
+    "janela_meses": 13,
+    "modo_do_grupo": "conciliacao"
+  },
+  "fontes": [
+    {
+      "id": "mercado_pago",
+      "nome": "Mercado Pago (entradas da conta)",
+      "situacao": "ok",
+      "ultima_leitura_em": "2026-10-16T19:55:00Z",
+      "ultimo_dado_em": "2026-10-16T15:37:02Z",
+      "cobre_desde": "2026-09-14",
+      "esperado_a_cada_horas": 0.17,
+      "registros": 85,
+      "na_janela": 85,
+      "observacao": null
+    },
+    {
+      "id": "pluggy_conta",
+      "nome": "Pluggy · conta",
+      "situacao": "ok",
+      "ultima_leitura_em": "2026-10-16T19:55:00Z",
+      "ultimo_dado_em": "2026-10-15T23:16:02Z",
+      "cobre_desde": "2026-09-29",
+      "esperado_a_cada_horas": 24,
+      "registros": 97,
+      "na_janela": 97,
+      "observacao": null
+    },
+    {
+      "id": "pluggy_cartao",
+      "nome": "Pluggy · cartão",
+      "situacao": "atrasada",
+      "ultima_leitura_em": "2026-10-16T19:55:00Z",
+      "ultimo_dado_em": "2026-10-08",
+      "cobre_desde": "2026-09-30",
+      "esperado_a_cada_horas": 240,
+      "registros": 17,
+      "na_janela": 17,
+      "observacao": "Sem compra nova no cartão desde 08/10."
+    },
+    {
+      "id": "pluggy_saldos",
+      "nome": "Pluggy · saldos",
+      "situacao": "ok",
+      "ultima_leitura_em": "2026-10-16T19:55:00Z",
+      "ultimo_dado_em": "2026-10-16T02:44:33Z",
+      "cobre_desde": null,
+      "esperado_a_cada_horas": 24,
+      "registros": 2,
+      "na_janela": 2,
+      "observacao": null
+    },
+    {
+      "id": "grupo_whatsapp",
+      "nome": "Grupo do Financeiro",
+      "situacao": "ok",
+      "ultima_leitura_em": "2026-10-16T19:55:00Z",
+      "ultimo_dado_em": "2026-10-16T16:17:28Z",
+      "cobre_desde": "2026-09-24",
+      "esperado_a_cada_horas": 72,
+      "registros": 231,
+      "na_janela": 0,
+      "observacao": "Modo conciliação: guarda o comprovante e não cria lançamento. Só contagens."
+    },
+    {
+      "id": "lancamentos_hub",
+      "nome": "Rascunhos do hub",
+      "situacao": "ok",
+      "ultima_leitura_em": "2026-10-16T19:55:00Z",
+      "ultimo_dado_em": "2026-10-16T19:50:01Z",
+      "cobre_desde": "2026-08-13",
+      "esperado_a_cada_horas": 24,
+      "registros": 231,
+      "na_janela": 154,
+      "observacao": null
+    },
+    {
+      "id": "planilha_entradas",
+      "nome": "Planilha · 4. Entradas",
+      "situacao": "ok",
+      "ultima_leitura_em": "2026-10-16T19:55:00Z",
+      "ultimo_dado_em": "2026-10-14",
+      "cobre_desde": "2020-01-31",
+      "esperado_a_cada_horas": 168,
+      "registros": 1517,
+      "na_janela": 448,
+      "observacao": null
+    },
+    {
+      "id": "planilha_saidas",
+      "nome": "Planilha · 5. Saídas",
+      "situacao": "ok",
+      "ultima_leitura_em": "2026-10-16T19:55:00Z",
+      "ultimo_dado_em": "2026-12-07",
+      "cobre_desde": "2020-01-31",
+      "esperado_a_cada_horas": 168,
+      "registros": 1276,
+      "na_janela": 325,
+      "observacao": null
+    },
+    {
+      "id": "planilha_obra",
+      "nome": "Planilha · 11. Obra",
+      "situacao": "ok",
+      "ultima_leitura_em": "2026-10-16T19:55:00Z",
+      "ultimo_dado_em": "2028-06-07",
+      "cobre_desde": "2025-08-04",
+      "esperado_a_cada_horas": 168,
+      "registros": 545,
+      "na_janela": 545,
+      "observacao": null
+    },
+    {
+      "id": "planilha_resumo",
+      "nome": "Planilha · BD_Painel_BI",
+      "situacao": "ok",
+      "ultima_leitura_em": "2026-10-16T19:55:00Z",
+      "ultimo_dado_em": null,
+      "cobre_desde": null,
+      "esperado_a_cada_horas": 168,
+      "registros": 133,
+      "na_janela": 133,
+      "observacao": null
+    },
+    {
+      "id": "casos_hub",
+      "nome": "Casos do hub",
+      "situacao": "ok",
+      "ultima_leitura_em": "2026-10-16T19:55:00Z",
+      "ultimo_dado_em": "2026-10-16T01:40:46Z",
+      "cobre_desde": null,
+      "esperado_a_cada_horas": null,
+      "registros": 3358,
+      "na_janela": null,
+      "observacao": null
+    },
+    {
+      "id": "zapsign",
+      "nome": "ZapSign",
+      "situacao": "nao_configurada",
+      "ultima_leitura_em": null,
+      "ultimo_dado_em": null,
+      "cobre_desde": "2022-05-10",
+      "esperado_a_cada_horas": null,
+      "registros": null,
+      "na_janela": null,
+      "observacao": "O token mora só no computador do responsável; o coletor não lê."
+    },
+    {
+      "id": "drive_financeiro",
+      "nome": "Drive · 1.Júlia",
+      "situacao": "ok",
+      "ultima_leitura_em": "2026-10-16T19:55:00Z",
+      "ultimo_dado_em": "2026-10-15T18:00:00Z",
+      "cobre_desde": null,
+      "esperado_a_cada_horas": 168,
+      "registros": 1086,
+      "na_janela": 14,
+      "observacao": null
+    },
+    {
+      "id": "moskit",
+      "nome": "Moskit (CRM antigo)",
+      "situacao": "nao_configurada",
+      "ultima_leitura_em": null,
+      "ultimo_dado_em": null,
+      "cobre_desde": null,
+      "esperado_a_cada_horas": null,
+      "registros": null,
+      "na_janela": null,
+      "observacao": null
+    },
+    {
+      "id": "astrea",
+      "nome": "Astrea · financeiro",
+      "situacao": "nao_existe",
+      "ultima_leitura_em": null,
+      "ultimo_dado_em": null,
+      "cobre_desde": null,
+      "esperado_a_cada_horas": null,
+      "registros": 5,
+      "na_janela": null,
+      "observacao": null
+    },
+    {
+      "id": "banco_do_brasil",
+      "nome": "Banco do Brasil",
+      "situacao": "so_pela_planilha",
+      "ultima_leitura_em": null,
+      "ultimo_dado_em": "2026-10-14",
+      "cobre_desde": null,
+      "esperado_a_cada_horas": null,
+      "registros": null,
+      "na_janela": null,
+      "observacao": "Não está ligado ao Pluggy: só aparece quando a Júlia lança na planilha."
+    },
+    {
+      "id": "asaas",
+      "nome": "Asaas",
+      "situacao": "so_pela_planilha",
+      "ultima_leitura_em": null,
+      "ultimo_dado_em": "2026-10-03",
+      "cobre_desde": null,
+      "esperado_a_cada_horas": null,
+      "registros": null,
+      "na_janela": null,
+      "observacao": null
+    },
+    {
+      "id": "cartoes_dos_socios",
+      "nome": "Cartões dos sócios (obra)",
+      "situacao": "so_pela_planilha",
+      "ultima_leitura_em": null,
+      "ultimo_dado_em": "2026-10-10",
+      "cobre_desde": null,
+      "esperado_a_cada_horas": null,
+      "registros": null,
+      "na_janela": null,
+      "observacao": null
+    }
+  ],
+  "conexao_do_banco": {
+    "provedor": "pluggy",
+    "conector": "MeuPluggy",
+    "lida_em": "2026-10-16T19:55:05Z",
+    "falha_na_leitura": null,
+    "status": "UPDATED",
+    "execution_status": "SUCCESS",
+    "erro_codigo": null,
+    "ultima_atualizacao_em": "2026-10-16T02:44:38Z",
+    "proxima_sincronizacao_em": "2026-10-17T02:44:38Z",
+    "consentimento_expira_em": "2027-09-25T00:00:00Z",
+    "produtos": {
+      "conta": null,
+      "cartao": null
+    },
+    "precisa_reconectar": false,
+    "motivos": [],
+    "o_que_fazer": null
+  },
+  "saldos": {
+    "lido_em": "2026-10-16T19:55:06Z",
+    "falha_na_leitura": null,
+    "contas": [
+      {
+        "id": "ct_FALSO00000000030",
+        "tipo": "conta_corrente",
+        "nome": "Mercado Pago",
+        "saldo_cents": 1234567,
+        "investido_cents": 1200000,
+        "cartao": null,
+        "atualizado_pelo_banco_em": "2026-10-16T02:44:33Z"
+      },
+      {
+        "id": "ct_FALSO00000000031",
+        "tipo": "cartao_credito",
+        "nome": "Mercado Pago",
+        "saldo_cents": 98765,
+        "investido_cents": null,
+        "cartao": {
+          "fatura_aberta_cents": 98765,
+          "limite_total_cents": 1500000,
+          "limite_disponivel_cents": 1401235,
+          "vencimento": "2026-11-07",
+          "pagamento_minimo_cents": 14815
+        },
+        "atualizado_pelo_banco_em": "2026-10-16T02:44:33Z"
+      }
+    ]
+  },
+  "extrato": [
+    {
+      "banco": "Mercado Pago",
+      "conta": "conta_corrente",
+      "ocorrido_em": "2026-10-15T14:02:00Z",
+      "bruto_cents": 35000,
+      "taxa_cents": 1743,
+      "natureza": "movimento",
+      "operacao": "cartao",
+      "pessoa": {
+        "papel": "cliente",
+        "nome": "Ana Falsa de Teste",
+        "cliente_id": "cl_FALSO00000000001",
+        "como_ligou": "nome_exato_unico"
+      },
+      "caso": {
+        "id": "cs_FALSO00000000004",
+        "area": "Previdenciário",
+        "advogado": "Beatriz",
+        "captacao": "Marcos",
+        "origem": "Instagram",
+        "status": "won"
+      },
+      "possivel_dobra_com": [],
+      "agregada": false,
+      "id": "mv_FALSO00000000007",
+      "fonte": "mercado_pago",
+      "data": "2026-10-15",
+      "direcao": "entrada",
+      "valor_cents": 33257,
+      "situacao": "lancada",
+      "descricao_curta": "Pagamento recebido · cartão",
+      "categoria": {
+        "plano": "Receita Operacional",
+        "conta": "Consulta",
+        "tipo": null,
+        "operacional": null,
+        "tipo_de_entrada": "consulta",
+        "de_onde": "planilha"
+      },
+      "conferencia": {
+        "situacao": "conferido",
+        "por": "planilha",
+        "em": null,
+        "linha_da_planilha": null,
+        "par": "casou",
+        "par_ids": [
+          "pe_FALSO00000000008"
+        ],
+        "lancamento": {
+          "status": "rascunho",
+          "tipo": "receita",
+          "criado_em": "2026-10-15T14:10:00Z",
+          "revisado_em": null,
+          "tem_comprovante": false,
+          "captacao": null,
+          "tem_caso": false
+        }
+      },
+      "soma": {
+        "na_soma": true,
+        "motivo_fora": null
+      },
+      "data_no_caixa": "2026-10-15"
+    },
+    {
+      "banco": "Mercado Pago",
+      "conta": null,
+      "ocorrido_em": null,
+      "bruto_cents": null,
+      "taxa_cents": null,
+      "natureza": "movimento",
+      "operacao": null,
+      "pessoa": {
+        "papel": "cliente",
+        "nome": "Ana Falsa de Teste",
+        "cliente_id": "cl_FALSO00000000001",
+        "como_ligou": "nome_exato_unico"
+      },
+      "caso": {
+        "id": "cs_FALSO00000000004",
+        "area": "Previdenciário",
+        "advogado": "Beatriz",
+        "captacao": "Marcos",
+        "origem": "Instagram",
+        "status": "won"
+      },
+      "possivel_dobra_com": [],
+      "agregada": false,
+      "id": "pe_FALSO00000000008",
+      "fonte": "planilha_entradas",
+      "data": "2026-10-15",
+      "direcao": "entrada",
+      "valor_cents": 33257,
+      "situacao": "registrada",
+      "descricao_curta": "Consulta · Previdenciário",
+      "categoria": {
+        "plano": "Receita Operacional",
+        "conta": "Consulta",
+        "tipo": null,
+        "operacional": null,
+        "tipo_de_entrada": "consulta",
+        "de_onde": "planilha"
+      },
+      "conferencia": {
+        "situacao": "conferido",
+        "por": "planilha",
+        "em": null,
+        "linha_da_planilha": 1520,
+        "par": "casou",
+        "par_ids": [
+          "mv_FALSO00000000007"
+        ],
+        "lancamento": null
+      },
+      "soma": {
+        "na_soma": false,
+        "motivo_fora": "espelho_do_banco"
+      },
+      "data_no_caixa": "2026-10-15"
+    },
+    {
+      "banco": "Mercado Pago",
+      "conta": "conta_corrente",
+      "ocorrido_em": "2026-10-16T12:30:00Z",
+      "bruto_cents": 150000,
+      "taxa_cents": 0,
+      "natureza": "movimento",
+      "operacao": "pix",
+      "pessoa": {
+        "papel": "pagador",
+        "nome": null,
+        "cliente_id": null,
+        "como_ligou": null
+      },
+      "caso": null,
+      "possivel_dobra_com": [],
+      "agregada": false,
+      "id": "mv_FALSO00000000009",
+      "fonte": "mercado_pago",
+      "data": "2026-10-16",
+      "direcao": "entrada",
+      "valor_cents": 150000,
+      "situacao": "pendente",
+      "descricao_curta": "Pix recebido",
+      "categoria": {
+        "plano": null,
+        "conta": null,
+        "tipo": null,
+        "operacional": null,
+        "tipo_de_entrada": null,
+        "de_onde": null
+      },
+      "conferencia": {
+        "situacao": "nao_conferido",
+        "por": null,
+        "em": null,
+        "linha_da_planilha": null,
+        "par": "sem_par",
+        "par_ids": [],
+        "lancamento": {
+          "status": "rascunho",
+          "tipo": "receita",
+          "criado_em": "2026-10-16T12:40:00Z",
+          "revisado_em": null,
+          "tem_comprovante": false,
+          "captacao": null,
+          "tem_caso": false
+        }
+      },
+      "soma": {
+        "na_soma": true,
+        "motivo_fora": null
+      },
+      "data_no_caixa": "2026-10-16"
+    },
+    {
+      "banco": "Mercado Pago",
+      "conta": "conta_corrente",
+      "ocorrido_em": "2026-09-20T10:00:00Z",
+      "bruto_cents": 5000,
+      "taxa_cents": 199,
+      "natureza": "movimento",
+      "operacao": "cartao",
+      "pessoa": {
+        "papel": "pagador",
+        "nome": null,
+        "cliente_id": null,
+        "como_ligou": null
+      },
+      "caso": null,
+      "possivel_dobra_com": [],
+      "agregada": false,
+      "id": "mv_FALSO00000000010",
+      "fonte": "mercado_pago",
+      "data": "2026-09-20",
+      "direcao": "entrada",
+      "valor_cents": 4801,
+      "situacao": "lancada",
+      "descricao_curta": "Pagamento recebido · assinatura",
+      "categoria": {
+        "plano": "Receita Operacional",
+        "conta": "ALFA",
+        "tipo": null,
+        "operacional": null,
+        "tipo_de_entrada": "alfa",
+        "de_onde": "planilha"
+      },
+      "conferencia": {
+        "situacao": "conferido",
+        "por": "planilha",
+        "em": null,
+        "linha_da_planilha": null,
+        "par": "antes_do_banco",
+        "par_ids": [
+          "pe_FALSO00000000011"
+        ],
+        "lancamento": null
+      },
+      "soma": {
+        "na_soma": false,
+        "motivo_fora": "antes_do_inicio_no_banco"
+      },
+      "data_no_caixa": "2026-09-20"
+    },
+    {
+      "banco": "Mercado Pago",
+      "conta": null,
+      "ocorrido_em": null,
+      "bruto_cents": null,
+      "taxa_cents": null,
+      "natureza": "movimento",
+      "operacao": null,
+      "pessoa": {
+        "papel": "cliente",
+        "nome": "ALFA",
+        "cliente_id": null,
+        "como_ligou": "nome_da_planilha"
+      },
+      "caso": null,
+      "possivel_dobra_com": [],
+      "agregada": false,
+      "id": "pe_FALSO00000000011",
+      "fonte": "planilha_entradas",
+      "data": "2026-09-30",
+      "direcao": "entrada",
+      "valor_cents": 231845,
+      "situacao": "registrada",
+      "descricao_curta": "ALFA · cartão do mês (Mercado Pago)",
+      "categoria": {
+        "plano": "Receita Operacional",
+        "conta": "ALFA",
+        "tipo": null,
+        "operacional": null,
+        "tipo_de_entrada": "alfa",
+        "de_onde": "planilha"
+      },
+      "conferencia": {
+        "situacao": "conferido",
+        "por": "planilha",
+        "em": null,
+        "linha_da_planilha": 1490,
+        "par": "antes_do_banco",
+        "par_ids": [
+          "mv_FALSO00000000010"
+        ],
+        "lancamento": null
+      },
+      "soma": {
+        "na_soma": true,
+        "motivo_fora": null
+      },
+      "data_no_caixa": "2026-09-30"
+    },
+    {
+      "banco": "Mercado Pago",
+      "conta": "conta_corrente",
+      "ocorrido_em": "2026-10-05T13:00:00Z",
+      "bruto_cents": null,
+      "taxa_cents": null,
+      "natureza": "movimento",
+      "operacao": "transferencia",
+      "pessoa": {
+        "papel": "pagador",
+        "nome": "João Inventado Silva",
+        "cliente_id": "cl_FALSO00000000002",
+        "como_ligou": "nome_exato_unico"
+      },
+      "caso": {
+        "id": "cs_FALSO00000000005",
+        "area": "Imobiliário",
+        "advogado": "Diego",
+        "captacao": "Tiago",
+        "origem": "Indicação",
+        "status": "won"
+      },
+      "possivel_dobra_com": [
+        "mv_FALSO00000000013"
+      ],
+      "agregada": false,
+      "id": "mv_FALSO00000000012",
+      "fonte": "pluggy_conta",
+      "data": "2026-10-05",
+      "direcao": "entrada",
+      "valor_cents": 150000,
+      "situacao": "lancada",
+      "descricao_curta": "Depósito",
+      "categoria": {
+        "plano": null,
+        "conta": null,
+        "tipo": null,
+        "operacional": null,
+        "tipo_de_entrada": null,
+        "de_onde": null
+      },
+      "conferencia": {
+        "situacao": "nao_conferido",
+        "por": null,
+        "em": null,
+        "linha_da_planilha": null,
+        "par": "sem_par",
+        "par_ids": [],
+        "lancamento": {
+          "status": "rascunho",
+          "tipo": "receita",
+          "criado_em": "2026-10-06T03:00:00Z",
+          "revisado_em": null,
+          "tem_comprovante": false,
+          "captacao": null,
+          "tem_caso": false
+        }
+      },
+      "soma": {
+        "na_soma": true,
+        "motivo_fora": null
+      },
+      "data_no_caixa": "2026-10-05"
+    },
+    {
+      "banco": "Mercado Pago",
+      "conta": "conta_corrente",
+      "ocorrido_em": "2026-10-05T12:58:00Z",
+      "bruto_cents": 150000,
+      "taxa_cents": 0,
+      "natureza": "movimento",
+      "operacao": "pix",
+      "pessoa": {
+        "papel": "cliente",
+        "nome": "João Inventado Silva",
+        "cliente_id": "cl_FALSO00000000002",
+        "como_ligou": "par_na_planilha"
+      },
+      "caso": {
+        "id": "cs_FALSO00000000005",
+        "area": "Imobiliário",
+        "advogado": "Diego",
+        "captacao": "Tiago",
+        "origem": "Indicação",
+        "status": "won"
+      },
+      "possivel_dobra_com": [
+        "mv_FALSO00000000012"
+      ],
+      "agregada": false,
+      "id": "mv_FALSO00000000013",
+      "fonte": "mercado_pago",
+      "data": "2026-10-05",
+      "direcao": "entrada",
+      "valor_cents": 150000,
+      "situacao": "lancada",
+      "descricao_curta": "Pagamento recebido · Pix",
+      "categoria": {
+        "plano": "Receita Operacional",
+        "conta": "Valor Inicial",
+        "tipo": null,
+        "operacional": null,
+        "tipo_de_entrada": "contrato_inicial",
+        "de_onde": "planilha"
+      },
+      "conferencia": {
+        "situacao": "conferido",
+        "por": "planilha",
+        "em": null,
+        "linha_da_planilha": null,
+        "par": "casou",
+        "par_ids": [
+          "pe_FALSO00000000029"
+        ],
+        "lancamento": {
+          "status": "rascunho",
+          "tipo": "receita",
+          "criado_em": "2026-10-05T13:10:00Z",
+          "revisado_em": null,
+          "tem_comprovante": false,
+          "captacao": null,
+          "tem_caso": false
+        }
+      },
+      "soma": {
+        "na_soma": true,
+        "motivo_fora": null
+      },
+      "data_no_caixa": "2026-10-05"
+    },
+    {
+      "banco": "Mercado Pago",
+      "conta": null,
+      "ocorrido_em": null,
+      "bruto_cents": null,
+      "taxa_cents": null,
+      "natureza": "movimento",
+      "operacao": null,
+      "pessoa": {
+        "papel": "cliente",
+        "nome": "João Inventado Silva",
+        "cliente_id": "cl_FALSO00000000002",
+        "como_ligou": "nome_exato_unico"
+      },
+      "caso": {
+        "id": "cs_FALSO00000000005",
+        "area": "Imobiliário",
+        "advogado": "Diego",
+        "captacao": "Tiago",
+        "origem": "Indicação",
+        "status": "won"
+      },
+      "possivel_dobra_com": [],
+      "agregada": false,
+      "id": "pe_FALSO00000000029",
+      "fonte": "planilha_entradas",
+      "data": "2026-10-05",
+      "direcao": "entrada",
+      "valor_cents": 150000,
+      "situacao": "registrada",
+      "descricao_curta": "Valor Inicial · Imobiliário",
+      "categoria": {
+        "plano": "Receita Operacional",
+        "conta": "Valor Inicial",
+        "tipo": null,
+        "operacional": null,
+        "tipo_de_entrada": "contrato_inicial",
+        "de_onde": "planilha"
+      },
+      "conferencia": {
+        "situacao": "conferido",
+        "por": "planilha",
+        "em": null,
+        "linha_da_planilha": 1494,
+        "par": "casou",
+        "par_ids": [
+          "mv_FALSO00000000013"
+        ],
+        "lancamento": null
+      },
+      "soma": {
+        "na_soma": false,
+        "motivo_fora": "espelho_do_banco"
+      },
+      "data_no_caixa": "2026-10-05"
+    },
+    {
+      "banco": "Mercado Pago",
+      "conta": "conta_corrente",
+      "ocorrido_em": "2026-10-15T20:37:00Z",
+      "bruto_cents": null,
+      "taxa_cents": null,
+      "natureza": "movimento",
+      "operacao": "liberacao_mp",
+      "pessoa": null,
+      "caso": null,
+      "possivel_dobra_com": [],
+      "agregada": false,
+      "id": "mv_FALSO00000000028",
+      "fonte": "pluggy_conta",
+      "data": "2026-10-15",
+      "direcao": "entrada",
+      "valor_cents": 33257,
+      "situacao": "lancada",
+      "descricao_curta": "Liberação de dinheiro",
+      "categoria": {
+        "plano": null,
+        "conta": null,
+        "tipo": null,
+        "operacional": null,
+        "tipo_de_entrada": null,
+        "de_onde": null
+      },
+      "conferencia": {
+        "situacao": "nao_conferido",
+        "por": null,
+        "em": null,
+        "linha_da_planilha": null,
+        "par": "nao_se_aplica",
+        "par_ids": [],
+        "lancamento": null
+      },
+      "soma": {
+        "na_soma": false,
+        "motivo_fora": "entrada_pluggy_depois_do_corte"
+      },
+      "data_no_caixa": "2026-10-15"
+    },
+    {
+      "banco": "Mercado Pago",
+      "conta": "cartao_credito",
+      "ocorrido_em": "2026-10-02T03:00:00Z",
+      "bruto_cents": null,
+      "taxa_cents": null,
+      "natureza": "movimento",
+      "operacao": "cartao",
+      "pessoa": {
+        "papel": "estabelecimento",
+        "nome": "Papelaria Falsa",
+        "cliente_id": null,
+        "como_ligou": null
+      },
+      "caso": null,
+      "possivel_dobra_com": [],
+      "agregada": false,
+      "id": "mv_FALSO00000000014",
+      "fonte": "pluggy_cartao",
+      "data": "2026-10-02",
+      "direcao": "saida",
+      "valor_cents": 60000,
+      "situacao": "lancada",
+      "descricao_curta": "Cartão · Papelaria Falsa",
+      "categoria": {
+        "plano": "Despesas Administrativas",
+        "conta": "Material de escritório",
+        "tipo": "Variável",
+        "operacional": true,
+        "tipo_de_entrada": null,
+        "de_onde": "planilha"
+      },
+      "conferencia": {
+        "situacao": "conferido",
+        "por": "planilha",
+        "em": null,
+        "linha_da_planilha": null,
+        "par": "casou",
+        "par_ids": [
+          "ps_FALSO00000000015",
+          "ps_FALSO00000000016"
+        ],
+        "lancamento": null
+      },
+      "soma": {
+        "na_soma": true,
+        "motivo_fora": null
+      },
+      "data_no_caixa": "2026-10-02"
+    },
+    {
+      "banco": "Mercado Pago",
+      "conta": null,
+      "ocorrido_em": null,
+      "bruto_cents": null,
+      "taxa_cents": null,
+      "natureza": "movimento",
+      "operacao": null,
+      "pessoa": null,
+      "caso": null,
+      "possivel_dobra_com": [],
+      "agregada": false,
+      "id": "ps_FALSO00000000015",
+      "fonte": "planilha_saidas",
+      "data": "2026-11-07",
+      "direcao": "saida",
+      "valor_cents": 30000,
+      "situacao": "prevista",
+      "descricao_curta": "Material de escritório · parcela 1 de 2",
+      "categoria": {
+        "plano": "Despesas Administrativas",
+        "conta": "Material de escritório",
+        "tipo": "Variável",
+        "operacional": true,
+        "tipo_de_entrada": null,
+        "de_onde": "planilha"
+      },
+      "conferencia": {
+        "situacao": "conferido",
+        "por": "planilha",
+        "em": null,
+        "linha_da_planilha": 1301,
+        "par": "casou",
+        "par_ids": [
+          "mv_FALSO00000000014"
+        ],
+        "lancamento": null
+      },
+      "soma": {
+        "na_soma": false,
+        "motivo_fora": "espelho_do_banco"
+      },
+      "data_no_caixa": "2026-11-07"
+    },
+    {
+      "banco": "Mercado Pago",
+      "conta": null,
+      "ocorrido_em": null,
+      "bruto_cents": null,
+      "taxa_cents": null,
+      "natureza": "movimento",
+      "operacao": null,
+      "pessoa": null,
+      "caso": null,
+      "possivel_dobra_com": [],
+      "agregada": false,
+      "id": "ps_FALSO00000000016",
+      "fonte": "planilha_saidas",
+      "data": "2026-12-07",
+      "direcao": "saida",
+      "valor_cents": 30000,
+      "situacao": "prevista",
+      "descricao_curta": "Material de escritório · parcela 2 de 2",
+      "categoria": {
+        "plano": "Despesas Administrativas",
+        "conta": "Material de escritório",
+        "tipo": "Variável",
+        "operacional": true,
+        "tipo_de_entrada": null,
+        "de_onde": "planilha"
+      },
+      "conferencia": {
+        "situacao": "conferido",
+        "por": "planilha",
+        "em": null,
+        "linha_da_planilha": 1302,
+        "par": "casou",
+        "par_ids": [
+          "mv_FALSO00000000014"
+        ],
+        "lancamento": null
+      },
+      "soma": {
+        "na_soma": false,
+        "motivo_fora": "espelho_do_banco"
+      },
+      "data_no_caixa": "2026-12-07"
+    },
+    {
+      "banco": "Mercado Pago",
+      "conta": "conta_corrente",
+      "ocorrido_em": "2026-10-08T10:51:00Z",
+      "bruto_cents": null,
+      "taxa_cents": null,
+      "natureza": "transferencia_cartao",
+      "operacao": "transferencia",
+      "pessoa": null,
+      "caso": null,
+      "possivel_dobra_com": [],
+      "agregada": false,
+      "id": "mv_FALSO00000000017",
+      "fonte": "pluggy_conta",
+      "data": "2026-10-08",
+      "direcao": "saida",
+      "valor_cents": 526758,
+      "situacao": "lancada",
+      "descricao_curta": "Pagamento da fatura do cartão",
+      "categoria": {
+        "plano": null,
+        "conta": null,
+        "tipo": null,
+        "operacional": null,
+        "tipo_de_entrada": null,
+        "de_onde": null
+      },
+      "conferencia": {
+        "situacao": "nao_conferido",
+        "por": null,
+        "em": null,
+        "linha_da_planilha": null,
+        "par": "nao_se_aplica",
+        "par_ids": [],
+        "lancamento": null
+      },
+      "soma": {
+        "na_soma": false,
+        "motivo_fora": "transferencia_cartao"
+      },
+      "data_no_caixa": "2026-10-08"
+    },
+    {
+      "banco": "Mercado Pago",
+      "conta": "cartao_credito",
+      "ocorrido_em": "2026-10-08T03:00:00Z",
+      "bruto_cents": null,
+      "taxa_cents": null,
+      "natureza": "transferencia_cartao",
+      "operacao": "transferencia",
+      "pessoa": null,
+      "caso": null,
+      "possivel_dobra_com": [],
+      "agregada": false,
+      "id": "mv_FALSO00000000018",
+      "fonte": "pluggy_cartao",
+      "data": "2026-10-08",
+      "direcao": "entrada",
+      "valor_cents": 526758,
+      "situacao": "lancada",
+      "descricao_curta": "Pagamento da fatura recebido no cartão",
+      "categoria": {
+        "plano": null,
+        "conta": null,
+        "tipo": null,
+        "operacional": null,
+        "tipo_de_entrada": null,
+        "de_onde": null
+      },
+      "conferencia": {
+        "situacao": "nao_conferido",
+        "por": null,
+        "em": null,
+        "linha_da_planilha": null,
+        "par": "nao_se_aplica",
+        "par_ids": [],
+        "lancamento": null
+      },
+      "soma": {
+        "na_soma": false,
+        "motivo_fora": "transferencia_cartao"
+      },
+      "data_no_caixa": "2026-10-08"
+    },
+    {
+      "banco": "Mercado Pago",
+      "conta": "conta_corrente",
+      "ocorrido_em": "2026-10-10T15:00:00Z",
+      "bruto_cents": null,
+      "taxa_cents": null,
+      "natureza": "movimento",
+      "operacao": "pix",
+      "pessoa": {
+        "papel": "fornecedor",
+        "nome": "Contabilidade Inventada",
+        "cliente_id": null,
+        "como_ligou": "par_na_planilha"
+      },
+      "caso": null,
+      "possivel_dobra_com": [],
+      "agregada": false,
+      "id": "mv_FALSO00000000019",
+      "fonte": "pluggy_conta",
+      "data": "2026-10-10",
+      "direcao": "saida",
+      "valor_cents": 120000,
+      "situacao": "lancada",
+      "descricao_curta": "Pix enviado",
+      "categoria": {
+        "plano": "Despesas Administrativas",
+        "conta": "Contador",
+        "tipo": "Fixo",
+        "operacional": true,
+        "tipo_de_entrada": null,
+        "de_onde": "planilha"
+      },
+      "conferencia": {
+        "situacao": "conferido",
+        "por": "planilha",
+        "em": null,
+        "linha_da_planilha": null,
+        "par": "casou",
+        "par_ids": [
+          "ps_FALSO00000000020"
+        ],
+        "lancamento": {
+          "status": "rascunho",
+          "tipo": "despesa",
+          "criado_em": "2026-10-11T03:00:00Z",
+          "revisado_em": null,
+          "tem_comprovante": false,
+          "captacao": null,
+          "tem_caso": false
+        }
+      },
+      "soma": {
+        "na_soma": true,
+        "motivo_fora": null
+      },
+      "data_no_caixa": "2026-10-10"
+    },
+    {
+      "banco": "Mercado Pago",
+      "conta": null,
+      "ocorrido_em": null,
+      "bruto_cents": null,
+      "taxa_cents": null,
+      "natureza": "movimento",
+      "operacao": null,
+      "pessoa": null,
+      "caso": null,
+      "possivel_dobra_com": [],
+      "agregada": false,
+      "id": "ps_FALSO00000000020",
+      "fonte": "planilha_saidas",
+      "data": "2026-10-10",
+      "direcao": "saida",
+      "valor_cents": 120000,
+      "situacao": "registrada",
+      "descricao_curta": "Contador · Fixo",
+      "categoria": {
+        "plano": "Despesas Administrativas",
+        "conta": "Contador",
+        "tipo": "Fixo",
+        "operacional": true,
+        "tipo_de_entrada": null,
+        "de_onde": "planilha"
+      },
+      "conferencia": {
+        "situacao": "conferido",
+        "por": "planilha",
+        "em": null,
+        "linha_da_planilha": 1310,
+        "par": "casou",
+        "par_ids": [
+          "mv_FALSO00000000019"
+        ],
+        "lancamento": null
+      },
+      "soma": {
+        "na_soma": false,
+        "motivo_fora": "espelho_do_banco"
+      },
+      "data_no_caixa": "2026-10-10"
+    },
+    {
+      "banco": "Mercado Pago",
+      "conta": "conta_corrente",
+      "ocorrido_em": "2026-10-05T11:00:00Z",
+      "bruto_cents": null,
+      "taxa_cents": null,
+      "natureza": "movimento",
+      "operacao": "pix",
+      "pessoa": null,
+      "caso": null,
+      "possivel_dobra_com": [],
+      "agregada": false,
+      "id": "mv_FALSO00000000021",
+      "fonte": "pluggy_conta",
+      "data": "2026-10-05",
+      "direcao": "saida",
+      "valor_cents": 250000,
+      "situacao": "lancada",
+      "descricao_curta": "Pix enviado · pessoal",
+      "categoria": {
+        "plano": "Despesas com Pessoal",
+        "conta": "Salários",
+        "tipo": "Fixo",
+        "operacional": true,
+        "tipo_de_entrada": null,
+        "de_onde": "planilha"
+      },
+      "conferencia": {
+        "situacao": "conferido",
+        "por": "planilha",
+        "em": null,
+        "linha_da_planilha": null,
+        "par": "casou",
+        "par_ids": [
+          "pa_FALSO00000000022"
+        ],
+        "lancamento": null
+      },
+      "soma": {
+        "na_soma": true,
+        "motivo_fora": null
+      },
+      "data_no_caixa": "2026-10-05"
+    },
+    {
+      "banco": "Mercado Pago",
+      "conta": null,
+      "ocorrido_em": null,
+      "bruto_cents": null,
+      "taxa_cents": null,
+      "natureza": "movimento",
+      "operacao": null,
+      "pessoa": null,
+      "caso": null,
+      "possivel_dobra_com": [],
+      "agregada": true,
+      "id": "pa_FALSO00000000022",
+      "fonte": "planilha_saidas",
+      "data": "2026-10-05",
+      "direcao": "saida",
+      "valor_cents": 250000,
+      "situacao": "registrada",
+      "descricao_curta": "Pessoal · Salários (1 linha somada, com par no banco)",
+      "categoria": {
+        "plano": "Despesas com Pessoal",
+        "conta": "Salários",
+        "tipo": "Fixo",
+        "operacional": true,
+        "tipo_de_entrada": null,
+        "de_onde": "planilha"
+      },
+      "conferencia": {
+        "situacao": "conferido",
+        "por": "planilha",
+        "em": null,
+        "linha_da_planilha": null,
+        "par": "casou",
+        "par_ids": [
+          "mv_FALSO00000000021"
+        ],
+        "lancamento": null
+      },
+      "soma": {
+        "na_soma": false,
+        "motivo_fora": "espelho_do_banco"
+      },
+      "data_no_caixa": "2026-10-05"
+    },
+    {
+      "banco": "Banco do Brasil",
+      "conta": null,
+      "ocorrido_em": null,
+      "bruto_cents": null,
+      "taxa_cents": null,
+      "natureza": "movimento",
+      "operacao": null,
+      "pessoa": null,
+      "caso": null,
+      "possivel_dobra_com": [],
+      "agregada": true,
+      "id": "pa_FALSO00000000023",
+      "fonte": "planilha_saidas",
+      "data": "2026-10-05",
+      "direcao": "saida",
+      "valor_cents": 380000,
+      "situacao": "registrada",
+      "descricao_curta": "Pessoal · Salários (2 linhas somadas, banco não ligado)",
+      "categoria": {
+        "plano": "Despesas com Pessoal",
+        "conta": "Salários",
+        "tipo": "Fixo",
+        "operacional": true,
+        "tipo_de_entrada": null,
+        "de_onde": "planilha"
+      },
+      "conferencia": {
+        "situacao": "conferido",
+        "por": "planilha",
+        "em": null,
+        "linha_da_planilha": null,
+        "par": "banco_nao_ligado",
+        "par_ids": [],
+        "lancamento": null
+      },
+      "soma": {
+        "na_soma": true,
+        "motivo_fora": null
+      },
+      "data_no_caixa": "2026-10-05"
+    },
+    {
+      "banco": "Banco do Brasil",
+      "conta": null,
+      "ocorrido_em": null,
+      "bruto_cents": null,
+      "taxa_cents": null,
+      "natureza": "movimento",
+      "operacao": null,
+      "pessoa": {
+        "papel": "cliente",
+        "nome": "Maria Fictícia Souza",
+        "cliente_id": "cl_FALSO00000000003",
+        "como_ligou": "nome_exato_unico"
+      },
+      "caso": {
+        "id": "cs_FALSO00000000006",
+        "area": "Família",
+        "advogado": "Tiago",
+        "captacao": "Base de Clientes",
+        "origem": null,
+        "status": "open"
+      },
+      "possivel_dobra_com": [],
+      "agregada": false,
+      "id": "pe_FALSO00000000024",
+      "fonte": "planilha_entradas",
+      "data": "2026-10-09",
+      "direcao": "entrada",
+      "valor_cents": 500000,
+      "situacao": "registrada",
+      "descricao_curta": "Valor de êxito · Família",
+      "categoria": {
+        "plano": "Receita Operacional",
+        "conta": "Valor de êxito",
+        "tipo": null,
+        "operacional": null,
+        "tipo_de_entrada": "exito",
+        "de_onde": "planilha"
+      },
+      "conferencia": {
+        "situacao": "conferido",
+        "por": "planilha",
+        "em": null,
+        "linha_da_planilha": 1512,
+        "par": "banco_nao_ligado",
+        "par_ids": [],
+        "lancamento": null
+      },
+      "soma": {
+        "na_soma": true,
+        "motivo_fora": null
+      },
+      "data_no_caixa": "2026-10-09"
+    },
+    {
+      "banco": "Banco do Brasil",
+      "conta": null,
+      "ocorrido_em": null,
+      "bruto_cents": null,
+      "taxa_cents": null,
+      "natureza": "movimento",
+      "operacao": null,
+      "pessoa": null,
+      "caso": null,
+      "possivel_dobra_com": [],
+      "agregada": false,
+      "id": "ps_FALSO00000000025",
+      "fonte": "planilha_saidas",
+      "data": "2026-10-01",
+      "direcao": "saida",
+      "valor_cents": 450000,
+      "situacao": "registrada",
+      "descricao_curta": "Aluguel · Fixo",
+      "categoria": {
+        "plano": "Despesas Administrativas",
+        "conta": "Aluguel",
+        "tipo": "Fixo",
+        "operacional": true,
+        "tipo_de_entrada": null,
+        "de_onde": "planilha"
+      },
+      "conferencia": {
+        "situacao": "conferido",
+        "por": "planilha",
+        "em": null,
+        "linha_da_planilha": 1295,
+        "par": "banco_nao_ligado",
+        "par_ids": [],
+        "lancamento": null
+      },
+      "soma": {
+        "na_soma": true,
+        "motivo_fora": null
+      },
+      "data_no_caixa": "2026-10-01"
+    },
+    {
+      "banco": "Cartão Tiago",
+      "conta": null,
+      "ocorrido_em": null,
+      "bruto_cents": null,
+      "taxa_cents": null,
+      "natureza": "movimento",
+      "operacao": null,
+      "pessoa": null,
+      "caso": null,
+      "possivel_dobra_com": [],
+      "agregada": false,
+      "id": "po_FALSO00000000026",
+      "fonte": "planilha_obra",
+      "data": "2027-03-07",
+      "direcao": "saida",
+      "valor_cents": 89990,
+      "situacao": "prevista",
+      "descricao_curta": "Obra · Marcenaria (parcela)",
+      "categoria": {
+        "plano": "Investimento",
+        "conta": "Obra Novo Escritório",
+        "tipo": null,
+        "operacional": null,
+        "tipo_de_entrada": null,
+        "de_onde": "planilha"
+      },
+      "conferencia": {
+        "situacao": "conferido",
+        "por": "planilha",
+        "em": null,
+        "linha_da_planilha": 540,
+        "par": "banco_nao_ligado",
+        "par_ids": [],
+        "lancamento": null
+      },
+      "soma": {
+        "na_soma": false,
+        "motivo_fora": "prevista"
+      },
+      "data_no_caixa": "2027-03-07"
+    },
+    {
+      "banco": "Mercado Pago",
+      "conta": "conta_corrente",
+      "ocorrido_em": "2026-10-12T09:00:00Z",
+      "bruto_cents": null,
+      "taxa_cents": null,
+      "natureza": "movimento",
+      "operacao": "pix",
+      "pessoa": null,
+      "caso": null,
+      "possivel_dobra_com": [],
+      "agregada": false,
+      "id": "mv_FALSO00000000027",
+      "fonte": "mercado_pago",
+      "data": "2026-10-12",
+      "direcao": "entrada",
+      "valor_cents": 10000,
+      "situacao": "removida",
+      "descricao_curta": "Pix recebido (estornado)",
+      "categoria": {
+        "plano": null,
+        "conta": null,
+        "tipo": null,
+        "operacional": null,
+        "tipo_de_entrada": null,
+        "de_onde": null
+      },
+      "conferencia": {
+        "situacao": "descartado",
+        "por": "hub",
+        "em": "2026-10-13T12:00:00Z",
+        "linha_da_planilha": null,
+        "par": "nao_se_aplica",
+        "par_ids": [],
+        "lancamento": {
+          "status": "descartado",
+          "tipo": "receita",
+          "criado_em": "2026-10-12T09:10:00Z",
+          "revisado_em": "2026-10-13T12:00:00Z",
+          "tem_comprovante": false,
+          "captacao": null,
+          "tem_caso": false
+        }
+      },
+      "soma": {
+        "na_soma": false,
+        "motivo_fora": "removida_pelo_banco"
+      },
+      "data_no_caixa": "2026-10-12"
+    },
+    {
+      "banco": "Mercado Pago",
+      "conta": "cartao_credito",
+      "ocorrido_em": "2026-09-08T15:00:00Z",
+      "bruto_cents": null,
+      "taxa_cents": null,
+      "natureza": "movimento",
+      "operacao": "cartao",
+      "pessoa": {
+        "papel": "estabelecimento",
+        "nome": "Loja Falsa de Software",
+        "cliente_id": null,
+        "como_ligou": null
+      },
+      "caso": null,
+      "possivel_dobra_com": [],
+      "agregada": false,
+      "id": "mv_FALSO00000000040",
+      "fonte": "pluggy_cartao",
+      "data": "2026-09-08",
+      "direcao": "saida",
+      "valor_cents": 219875,
+      "situacao": "lancada",
+      "descricao_curta": "Cartão · Loja Falsa de Software",
+      "categoria": {
+        "plano": null,
+        "conta": null,
+        "tipo": null,
+        "operacional": null,
+        "tipo_de_entrada": null,
+        "de_onde": null
+      },
+      "conferencia": {
+        "situacao": "nao_conferido",
+        "por": null,
+        "em": null,
+        "linha_da_planilha": null,
+        "par": "sem_par",
+        "par_ids": [],
+        "lancamento": null
+      },
+      "soma": {
+        "na_soma": true,
+        "motivo_fora": null
+      },
+      "data_no_caixa": "2026-09-08"
+    },
+    {
+      "banco": "Mercado Pago",
+      "conta": "cartao_credito",
+      "ocorrido_em": "2026-10-02T15:00:00Z",
+      "bruto_cents": null,
+      "taxa_cents": null,
+      "natureza": "movimento",
+      "operacao": "cartao",
+      "pessoa": {
+        "papel": "estabelecimento",
+        "nome": "Materiais Falsos",
+        "cliente_id": null,
+        "como_ligou": null
+      },
+      "caso": null,
+      "possivel_dobra_com": [],
+      "agregada": false,
+      "id": "mv_FALSO00000000041",
+      "fonte": "pluggy_cartao",
+      "data": "2026-10-02",
+      "direcao": "saida",
+      "valor_cents": 298413,
+      "situacao": "lancada",
+      "descricao_curta": "Cartão · Materiais Falsos",
+      "categoria": {
+        "plano": null,
+        "conta": null,
+        "tipo": null,
+        "operacional": null,
+        "tipo_de_entrada": null,
+        "de_onde": null
+      },
+      "conferencia": {
+        "situacao": "nao_conferido",
+        "por": null,
+        "em": null,
+        "linha_da_planilha": null,
+        "par": "sem_par",
+        "par_ids": [],
+        "lancamento": null
+      },
+      "soma": {
+        "na_soma": true,
+        "motivo_fora": null
+      },
+      "data_no_caixa": "2026-10-02"
+    },
+    {
+      "banco": "Mercado Pago",
+      "conta": "cartao_credito",
+      "ocorrido_em": "2026-09-23T15:00:00Z",
+      "bruto_cents": null,
+      "taxa_cents": null,
+      "natureza": "movimento",
+      "operacao": "cartao",
+      "pessoa": {
+        "papel": "estabelecimento",
+        "nome": "Uniformes Falsos",
+        "cliente_id": null,
+        "como_ligou": null
+      },
+      "caso": null,
+      "possivel_dobra_com": [],
+      "agregada": false,
+      "id": "mv_FALSO00000000042",
+      "fonte": "pluggy_cartao",
+      "data": "2026-09-23",
+      "direcao": "saida",
+      "valor_cents": 8470,
+      "situacao": "lancada",
+      "descricao_curta": "Cartão · Uniformes Falsos",
+      "categoria": {
+        "plano": null,
+        "conta": null,
+        "tipo": null,
+        "operacional": null,
+        "tipo_de_entrada": null,
+        "de_onde": null
+      },
+      "conferencia": {
+        "situacao": "nao_conferido",
+        "por": null,
+        "em": null,
+        "linha_da_planilha": null,
+        "par": "sem_par",
+        "par_ids": [],
+        "lancamento": null
+      },
+      "soma": {
+        "na_soma": true,
+        "motivo_fora": null
+      },
+      "data_no_caixa": "2026-09-23"
+    },
+    {
+      "banco": "Mercado Pago",
+      "conta": null,
+      "ocorrido_em": null,
+      "bruto_cents": null,
+      "taxa_cents": null,
+      "natureza": "movimento",
+      "operacao": null,
+      "pessoa": {
+        "papel": "fornecedor",
+        "nome": "Loja Falsa de Software",
+        "cliente_id": null,
+        "como_ligou": null
+      },
+      "caso": null,
+      "possivel_dobra_com": [],
+      "agregada": false,
+      "id": "ps_FALSO00000000043",
+      "fonte": "planilha_saidas",
+      "data": "2026-10-07",
+      "direcao": "saida",
+      "valor_cents": 219876,
+      "situacao": "registrada",
+      "descricao_curta": "Software · Fixo",
+      "categoria": {
+        "plano": null,
+        "conta": null,
+        "tipo": null,
+        "operacional": null,
+        "tipo_de_entrada": null,
+        "de_onde": "planilha"
+      },
+      "conferencia": {
+        "situacao": "conferido",
+        "por": "planilha",
+        "em": null,
+        "linha_da_planilha": 1248,
+        "par": "sem_par",
+        "par_ids": [],
+        "lancamento": null
+      },
+      "soma": {
+        "na_soma": true,
+        "motivo_fora": null
+      },
+      "data_no_caixa": "2026-10-07"
+    },
+    {
+      "banco": "Mercado Pago",
+      "conta": null,
+      "ocorrido_em": null,
+      "bruto_cents": null,
+      "taxa_cents": null,
+      "natureza": "movimento",
+      "operacao": null,
+      "pessoa": null,
+      "caso": null,
+      "possivel_dobra_com": [],
+      "agregada": false,
+      "id": "po_FALSO00000000044",
+      "fonte": "planilha_obra",
+      "data": "2026-10-07",
+      "direcao": "saida",
+      "valor_cents": 298415,
+      "situacao": "registrada",
+      "descricao_curta": "Obra · Materiais (parcela)",
+      "categoria": {
+        "plano": "Investimento",
+        "conta": null,
+        "tipo": null,
+        "operacional": null,
+        "tipo_de_entrada": null,
+        "de_onde": "planilha"
+      },
+      "conferencia": {
+        "situacao": "conferido",
+        "por": "planilha",
+        "em": null,
+        "linha_da_planilha": 345,
+        "par": "sem_par",
+        "par_ids": [],
+        "lancamento": null
+      },
+      "soma": {
+        "na_soma": true,
+        "motivo_fora": null
+      },
+      "data_no_caixa": "2026-10-07"
+    },
+    {
+      "banco": "Mercado Pago",
+      "conta": null,
+      "ocorrido_em": null,
+      "bruto_cents": null,
+      "taxa_cents": null,
+      "natureza": "movimento",
+      "operacao": null,
+      "pessoa": {
+        "papel": "fornecedor",
+        "nome": "Uniformes Falsos",
+        "cliente_id": null,
+        "como_ligou": null
+      },
+      "caso": null,
+      "possivel_dobra_com": [],
+      "agregada": false,
+      "id": "ps_FALSO00000000045",
+      "fonte": "planilha_saidas",
+      "data": "2026-10-10",
+      "direcao": "saida",
+      "valor_cents": 8470,
+      "situacao": "registrada",
+      "descricao_curta": "Fardamento · Variável",
+      "categoria": {
+        "plano": null,
+        "conta": null,
+        "tipo": null,
+        "operacional": null,
+        "tipo_de_entrada": null,
+        "de_onde": "planilha"
+      },
+      "conferencia": {
+        "situacao": "conferido",
+        "por": "planilha",
+        "em": null,
+        "linha_da_planilha": 1250,
+        "par": "sem_par",
+        "par_ids": [],
+        "lancamento": null
+      },
+      "soma": {
+        "na_soma": true,
+        "motivo_fora": null
+      },
+      "data_no_caixa": "2026-10-10"
+    },
+    {
+      "banco": "Mercado Pago",
+      "conta": "conta_corrente",
+      "ocorrido_em": "2026-10-02T15:00:00Z",
+      "bruto_cents": null,
+      "taxa_cents": null,
+      "natureza": "movimento",
+      "operacao": "liberacao_mp",
+      "pessoa": null,
+      "caso": null,
+      "possivel_dobra_com": [],
+      "agregada": false,
+      "id": "mv_FALSO00000000046",
+      "fonte": "pluggy_conta",
+      "data": "2026-10-02",
+      "direcao": "entrada",
+      "valor_cents": 9602,
+      "situacao": "lancada",
+      "descricao_curta": "Liberação de dinheiro",
+      "categoria": {
+        "plano": null,
+        "conta": null,
+        "tipo": null,
+        "operacional": null,
+        "tipo_de_entrada": null,
+        "de_onde": null
+      },
+      "conferencia": {
+        "situacao": "nao_conferido",
+        "por": null,
+        "em": null,
+        "linha_da_planilha": null,
+        "par": "sem_par",
+        "par_ids": [],
+        "lancamento": null
+      },
+      "soma": {
+        "na_soma": true,
+        "motivo_fora": null
+      },
+      "data_no_caixa": "2026-10-02"
+    },
+    {
+      "banco": "Mercado Pago",
+      "conta": "conta_corrente",
+      "ocorrido_em": "2026-10-06T15:00:00Z",
+      "bruto_cents": null,
+      "taxa_cents": null,
+      "natureza": "movimento",
+      "operacao": "liberacao_mp",
+      "pessoa": null,
+      "caso": null,
+      "possivel_dobra_com": [],
+      "agregada": false,
+      "id": "mv_FALSO00000000047",
+      "fonte": "pluggy_conta",
+      "data": "2026-10-06",
+      "direcao": "entrada",
+      "valor_cents": 4801,
+      "situacao": "lancada",
+      "descricao_curta": "Liberação de dinheiro",
+      "categoria": {
+        "plano": null,
+        "conta": null,
+        "tipo": null,
+        "operacional": null,
+        "tipo_de_entrada": null,
+        "de_onde": null
+      },
+      "conferencia": {
+        "situacao": "nao_conferido",
+        "por": null,
+        "em": null,
+        "linha_da_planilha": null,
+        "par": "sem_par",
+        "par_ids": [],
+        "lancamento": null
+      },
+      "soma": {
+        "na_soma": true,
+        "motivo_fora": null
+      },
+      "data_no_caixa": "2026-10-06"
+    },
+    {
+      "banco": "Mercado Pago",
+      "conta": "conta_corrente",
+      "ocorrido_em": "2026-10-09T15:00:00Z",
+      "bruto_cents": null,
+      "taxa_cents": null,
+      "natureza": "movimento",
+      "operacao": "liberacao_mp",
+      "pessoa": null,
+      "caso": null,
+      "possivel_dobra_com": [],
+      "agregada": false,
+      "id": "mv_FALSO00000000048",
+      "fonte": "pluggy_conta",
+      "data": "2026-10-09",
+      "direcao": "entrada",
+      "valor_cents": 4800,
+      "situacao": "lancada",
+      "descricao_curta": "Liberação de dinheiro",
+      "categoria": {
+        "plano": null,
+        "conta": null,
+        "tipo": null,
+        "operacional": null,
+        "tipo_de_entrada": null,
+        "de_onde": null
+      },
+      "conferencia": {
+        "situacao": "nao_conferido",
+        "por": null,
+        "em": null,
+        "linha_da_planilha": null,
+        "par": "sem_par",
+        "par_ids": [],
+        "lancamento": null
+      },
+      "soma": {
+        "na_soma": true,
+        "motivo_fora": null
+      },
+      "data_no_caixa": "2026-10-09"
+    },
+    {
+      "banco": "Mercado Pago",
+      "conta": "conta_corrente",
+      "ocorrido_em": "2026-10-11T15:00:00Z",
+      "bruto_cents": null,
+      "taxa_cents": null,
+      "natureza": "movimento",
+      "operacao": "liberacao_mp",
+      "pessoa": null,
+      "caso": null,
+      "possivel_dobra_com": [],
+      "agregada": false,
+      "id": "mv_FALSO00000000049",
+      "fonte": "pluggy_conta",
+      "data": "2026-10-11",
+      "direcao": "entrada",
+      "valor_cents": 1920,
+      "situacao": "lancada",
+      "descricao_curta": "Liberação de dinheiro",
+      "categoria": {
+        "plano": null,
+        "conta": null,
+        "tipo": null,
+        "operacional": null,
+        "tipo_de_entrada": null,
+        "de_onde": null
+      },
+      "conferencia": {
+        "situacao": "nao_conferido",
+        "por": null,
+        "em": null,
+        "linha_da_planilha": null,
+        "par": "sem_par",
+        "par_ids": [],
+        "lancamento": null
+      },
+      "soma": {
+        "na_soma": true,
+        "motivo_fora": null
+      },
+      "data_no_caixa": "2026-10-11"
+    },
+    {
+      "banco": "Mercado Pago",
+      "conta": "conta_corrente",
+      "ocorrido_em": "2026-09-25T15:00:00Z",
+      "bruto_cents": 5000,
+      "taxa_cents": 199,
+      "natureza": "movimento",
+      "operacao": "cartao",
+      "pessoa": null,
+      "caso": null,
+      "possivel_dobra_com": [],
+      "agregada": false,
+      "id": "mv_FALSO00000000050",
+      "fonte": "mercado_pago",
+      "data": "2026-09-25",
+      "direcao": "entrada",
+      "valor_cents": 4801,
+      "situacao": "lancada",
+      "descricao_curta": "Pagamento recebido · assinatura",
+      "categoria": {
+        "plano": null,
+        "conta": null,
+        "tipo": null,
+        "operacional": null,
+        "tipo_de_entrada": "alfa",
+        "de_onde": "operacao"
+      },
+      "conferencia": {
+        "situacao": "nao_conferido",
+        "por": null,
+        "em": null,
+        "linha_da_planilha": null,
+        "par": "sem_par",
+        "par_ids": [],
+        "lancamento": null
+      },
+      "soma": {
+        "na_soma": true,
+        "motivo_fora": null
+      },
+      "data_no_caixa": "2026-10-14"
+    },
+    {
+      "banco": "Banco do Brasil",
+      "conta": null,
+      "ocorrido_em": null,
+      "bruto_cents": null,
+      "taxa_cents": null,
+      "natureza": "movimento",
+      "operacao": null,
+      "pessoa": {
+        "papel": "fornecedor",
+        "nome": "CRM Falso",
+        "cliente_id": null,
+        "como_ligou": null
+      },
+      "caso": null,
+      "possivel_dobra_com": [],
+      "agregada": false,
+      "id": "ps_FALSO00000000051",
+      "fonte": "planilha_saidas",
+      "data": "2026-10-10",
+      "direcao": "saida",
+      "valor_cents": 21390,
+      "situacao": "registrada",
+      "descricao_curta": "Sistema · Fixo",
+      "categoria": {
+        "plano": null,
+        "conta": null,
+        "tipo": null,
+        "operacional": null,
+        "tipo_de_entrada": null,
+        "de_onde": "planilha"
+      },
+      "conferencia": {
+        "situacao": "conferido",
+        "por": "planilha",
+        "em": null,
+        "linha_da_planilha": 1251,
+        "par": "banco_nao_ligado",
+        "par_ids": [],
+        "lancamento": null
+      },
+      "soma": {
+        "na_soma": true,
+        "motivo_fora": null
+      },
+      "data_no_caixa": "2026-10-10"
+    },
+    {
+      "banco": "Mercado Pago",
+      "conta": null,
+      "ocorrido_em": null,
+      "bruto_cents": null,
+      "taxa_cents": null,
+      "natureza": "movimento",
+      "operacao": null,
+      "pessoa": {
+        "papel": "fornecedor",
+        "nome": "CRM Falso",
+        "cliente_id": null,
+        "como_ligou": null
+      },
+      "caso": null,
+      "possivel_dobra_com": [],
+      "agregada": false,
+      "id": "ps_FALSO00000000052",
+      "fonte": "planilha_saidas",
+      "data": "2026-10-13",
+      "direcao": "saida",
+      "valor_cents": 21390,
+      "situacao": "registrada",
+      "descricao_curta": "Sistema · Fixo",
+      "categoria": {
+        "plano": null,
+        "conta": null,
+        "tipo": null,
+        "operacional": null,
+        "tipo_de_entrada": null,
+        "de_onde": "planilha"
+      },
+      "conferencia": {
+        "situacao": "conferido",
+        "por": "planilha",
+        "em": null,
+        "linha_da_planilha": 1255,
+        "par": "casou",
+        "par_ids": [
+          "mv_FALSO00000000053"
+        ],
+        "lancamento": null
+      },
+      "soma": {
+        "na_soma": false,
+        "motivo_fora": "espelho_do_banco"
+      },
+      "data_no_caixa": "2026-10-13"
+    },
+    {
+      "banco": "Mercado Pago",
+      "conta": "conta_corrente",
+      "ocorrido_em": "2026-10-13T15:00:00Z",
+      "bruto_cents": null,
+      "taxa_cents": null,
+      "natureza": "movimento",
+      "operacao": "pix",
+      "pessoa": null,
+      "caso": null,
+      "possivel_dobra_com": [],
+      "agregada": false,
+      "id": "mv_FALSO00000000053",
+      "fonte": "pluggy_conta",
+      "data": "2026-10-13",
+      "direcao": "saida",
+      "valor_cents": 21390,
+      "situacao": "lancada",
+      "descricao_curta": "Pix enviado",
+      "categoria": {
+        "plano": null,
+        "conta": null,
+        "tipo": null,
+        "operacional": null,
+        "tipo_de_entrada": null,
+        "de_onde": null
+      },
+      "conferencia": {
+        "situacao": "conferido",
+        "por": "planilha",
+        "em": null,
+        "linha_da_planilha": null,
+        "par": "casou",
+        "par_ids": [
+          "ps_FALSO00000000052"
+        ],
+        "lancamento": null
+      },
+      "soma": {
+        "na_soma": true,
+        "motivo_fora": null
+      },
+      "data_no_caixa": "2026-10-13"
+    },
+    {
+      "banco": "Banco do Brasil",
+      "conta": null,
+      "ocorrido_em": null,
+      "bruto_cents": null,
+      "taxa_cents": null,
+      "natureza": "movimento",
+      "operacao": null,
+      "pessoa": {
+        "papel": "fornecedor",
+        "nome": "Águas Falsas",
+        "cliente_id": null,
+        "como_ligou": null
+      },
+      "caso": null,
+      "possivel_dobra_com": [],
+      "agregada": false,
+      "id": "ps_FALSO00000000054",
+      "fonte": "planilha_saidas",
+      "data": "2026-10-10",
+      "direcao": "saida",
+      "valor_cents": 0,
+      "situacao": "registrada",
+      "descricao_curta": "Água · Fixo",
+      "categoria": {
+        "plano": null,
+        "conta": null,
+        "tipo": null,
+        "operacional": null,
+        "tipo_de_entrada": null,
+        "de_onde": "planilha"
+      },
+      "conferencia": {
+        "situacao": "conferido",
+        "por": "planilha",
+        "em": null,
+        "linha_da_planilha": 1254,
+        "par": "banco_nao_ligado",
+        "par_ids": [],
+        "lancamento": null
+      },
+      "soma": {
+        "na_soma": true,
+        "motivo_fora": null
+      },
+      "data_no_caixa": "2026-10-10"
+    },
+    {
+      "banco": "Mercado Pago",
+      "conta": "conta_corrente",
+      "ocorrido_em": "2026-10-01T15:00:00Z",
+      "bruto_cents": null,
+      "taxa_cents": null,
+      "natureza": "movimento",
+      "operacao": "pix",
+      "pessoa": null,
+      "caso": null,
+      "possivel_dobra_com": [],
+      "agregada": false,
+      "id": "mv_FALSO00000000055",
+      "fonte": "pluggy_conta",
+      "data": "2026-10-01",
+      "direcao": "saida",
+      "valor_cents": 31240,
+      "situacao": "lancada",
+      "descricao_curta": "Pix enviado",
+      "categoria": {
+        "plano": null,
+        "conta": null,
+        "tipo": null,
+        "operacional": null,
+        "tipo_de_entrada": null,
+        "de_onde": null
+      },
+      "conferencia": {
+        "situacao": "nao_conferido",
+        "por": null,
+        "em": null,
+        "linha_da_planilha": null,
+        "par": "sem_par",
+        "par_ids": [],
+        "lancamento": null
+      },
+      "soma": {
+        "na_soma": true,
+        "motivo_fora": null
+      },
+      "data_no_caixa": "2026-10-01"
+    },
+    {
+      "banco": "Mercado Pago",
+      "conta": null,
+      "ocorrido_em": null,
+      "bruto_cents": null,
+      "taxa_cents": null,
+      "natureza": "movimento",
+      "operacao": null,
+      "pessoa": {
+        "papel": "fornecedor",
+        "nome": "Mercadinho Falso",
+        "cliente_id": null,
+        "como_ligou": null
+      },
+      "caso": null,
+      "possivel_dobra_com": [],
+      "agregada": false,
+      "id": "ps_FALSO00000000056",
+      "fonte": "planilha_saidas",
+      "data": "2026-10-06",
+      "direcao": "saida",
+      "valor_cents": 31240,
+      "situacao": "registrada",
+      "descricao_curta": "Limpeza · Variável",
+      "categoria": {
+        "plano": null,
+        "conta": null,
+        "tipo": null,
+        "operacional": null,
+        "tipo_de_entrada": null,
+        "de_onde": "planilha"
+      },
+      "conferencia": {
+        "situacao": "conferido",
+        "por": "planilha",
+        "em": null,
+        "linha_da_planilha": 1209,
+        "par": "sem_par",
+        "par_ids": [],
+        "lancamento": null
+      },
+      "soma": {
+        "na_soma": true,
+        "motivo_fora": null
+      },
+      "data_no_caixa": "2026-10-06"
+    },
+    {
+      "banco": "Mercado Pago",
+      "conta": "conta_corrente",
+      "ocorrido_em": "2026-10-08T15:00:00Z",
+      "bruto_cents": null,
+      "taxa_cents": null,
+      "natureza": "movimento",
+      "operacao": "pix",
+      "pessoa": {
+        "papel": "pagador",
+        "nome": "Cliente Falso Atrasado",
+        "cliente_id": null,
+        "como_ligou": null
+      },
+      "caso": null,
+      "possivel_dobra_com": [],
+      "agregada": false,
+      "id": "mv_FALSO00000000057",
+      "fonte": "pluggy_conta",
+      "data": "2026-10-08",
+      "direcao": "entrada",
+      "valor_cents": 35000,
+      "situacao": "lancada",
+      "descricao_curta": "Pix recebido",
+      "categoria": {
+        "plano": null,
+        "conta": null,
+        "tipo": null,
+        "operacional": null,
+        "tipo_de_entrada": null,
+        "de_onde": null
+      },
+      "conferencia": {
+        "situacao": "nao_conferido",
+        "por": null,
+        "em": null,
+        "linha_da_planilha": null,
+        "par": "sem_par",
+        "par_ids": [],
+        "lancamento": null
+      },
+      "soma": {
+        "na_soma": true,
+        "motivo_fora": null
+      },
+      "data_no_caixa": "2026-10-08"
+    },
+    {
+      "banco": "Mercado Pago",
+      "conta": "conta_corrente",
+      "ocorrido_em": "2026-10-15T15:00:00Z",
+      "bruto_cents": null,
+      "taxa_cents": null,
+      "natureza": "movimento",
+      "operacao": "pix",
+      "pessoa": null,
+      "caso": null,
+      "possivel_dobra_com": [],
+      "agregada": false,
+      "id": "mv_FALSO00000000058",
+      "fonte": "pluggy_conta",
+      "data": "2026-10-15",
+      "direcao": "saida",
+      "valor_cents": 80000,
+      "situacao": "lancada",
+      "descricao_curta": "Pix enviado",
+      "categoria": {
+        "plano": null,
+        "conta": null,
+        "tipo": null,
+        "operacional": null,
+        "tipo_de_entrada": null,
+        "de_onde": null
+      },
+      "conferencia": {
+        "situacao": "nao_conferido",
+        "por": null,
+        "em": null,
+        "linha_da_planilha": null,
+        "par": "sem_par",
+        "par_ids": [],
+        "lancamento": null
+      },
+      "soma": {
+        "na_soma": true,
+        "motivo_fora": null
+      },
+      "data_no_caixa": "2026-10-15"
+    },
+    {
+      "banco": "Mercado Pago",
+      "conta": null,
+      "ocorrido_em": null,
+      "bruto_cents": null,
+      "taxa_cents": null,
+      "natureza": "movimento",
+      "operacao": null,
+      "pessoa": {
+        "papel": "fornecedor",
+        "nome": "Consultoria Falsa",
+        "cliente_id": null,
+        "como_ligou": null
+      },
+      "caso": null,
+      "possivel_dobra_com": [],
+      "agregada": false,
+      "id": "ps_FALSO00000000059",
+      "fonte": "planilha_saidas",
+      "data": "2026-10-30",
+      "direcao": "saida",
+      "valor_cents": 127450,
+      "situacao": "prevista",
+      "descricao_curta": "Consultoria · Fixo",
+      "categoria": {
+        "plano": null,
+        "conta": null,
+        "tipo": null,
+        "operacional": null,
+        "tipo_de_entrada": null,
+        "de_onde": "planilha"
+      },
+      "conferencia": {
+        "situacao": "conferido",
+        "por": "planilha",
+        "em": null,
+        "linha_da_planilha": 1259,
+        "par": "sem_par",
+        "par_ids": [],
+        "lancamento": null
+      },
+      "soma": {
+        "na_soma": false,
+        "motivo_fora": "prevista"
+      },
+      "data_no_caixa": "2026-10-30"
+    },
+    {
+      "banco": "Banco do Brasil",
+      "conta": null,
+      "ocorrido_em": null,
+      "bruto_cents": null,
+      "taxa_cents": null,
+      "natureza": "movimento",
+      "operacao": null,
+      "pessoa": {
+        "papel": "fornecedor",
+        "nome": "Revista Falsa",
+        "cliente_id": null,
+        "como_ligou": null
+      },
+      "caso": null,
+      "possivel_dobra_com": [],
+      "agregada": false,
+      "id": "ps_FALSO00000000060",
+      "fonte": "planilha_saidas",
+      "data": "2026-10-30",
+      "direcao": "saida",
+      "valor_cents": 142000,
+      "situacao": "prevista",
+      "descricao_curta": "Assinatura · Fixo",
+      "categoria": {
+        "plano": null,
+        "conta": null,
+        "tipo": null,
+        "operacional": null,
+        "tipo_de_entrada": null,
+        "de_onde": "planilha"
+      },
+      "conferencia": {
+        "situacao": "conferido",
+        "por": "planilha",
+        "em": null,
+        "linha_da_planilha": 1260,
+        "par": "banco_nao_ligado",
+        "par_ids": [],
+        "lancamento": null
+      },
+      "soma": {
+        "na_soma": false,
+        "motivo_fora": "prevista"
+      },
+      "data_no_caixa": "2026-10-30"
+    },
+    {
+      "banco": "Asaas",
+      "conta": null,
+      "ocorrido_em": null,
+      "bruto_cents": null,
+      "taxa_cents": null,
+      "natureza": "movimento",
+      "operacao": null,
+      "pessoa": {
+        "papel": "cliente",
+        "nome": "ALFA",
+        "cliente_id": null,
+        "como_ligou": "nome_da_planilha"
+      },
+      "caso": null,
+      "possivel_dobra_com": [],
+      "agregada": false,
+      "id": "pe_FALSO00000000061",
+      "fonte": "planilha_entradas",
+      "data": "2026-10-09",
+      "direcao": "entrada",
+      "valor_cents": 16480,
+      "situacao": "registrada",
+      "descricao_curta": "ALFA · Asaas",
+      "categoria": {
+        "plano": null,
+        "conta": null,
+        "tipo": null,
+        "operacional": null,
+        "tipo_de_entrada": "alfa",
+        "de_onde": "planilha"
+      },
+      "conferencia": {
+        "situacao": "conferido",
+        "por": "planilha",
+        "em": null,
+        "linha_da_planilha": 1515,
+        "par": "banco_nao_ligado",
+        "par_ids": [],
+        "lancamento": null
+      },
+      "soma": {
+        "na_soma": true,
+        "motivo_fora": null
+      },
+      "data_no_caixa": "2026-10-09"
+    },
+    {
+      "banco": "Cartão Marcos",
+      "conta": null,
+      "ocorrido_em": null,
+      "bruto_cents": null,
+      "taxa_cents": null,
+      "natureza": "movimento",
+      "operacao": null,
+      "pessoa": null,
+      "caso": null,
+      "possivel_dobra_com": [],
+      "agregada": false,
+      "id": "po_FALSO00000000062",
+      "fonte": "planilha_obra",
+      "data": "2026-10-05",
+      "direcao": "saida",
+      "valor_cents": 231800,
+      "situacao": "registrada",
+      "descricao_curta": "Obra · Ar-condicionado",
+      "categoria": {
+        "plano": "Investimento",
+        "conta": null,
+        "tipo": null,
+        "operacional": null,
+        "tipo_de_entrada": null,
+        "de_onde": "planilha"
+      },
+      "conferencia": {
+        "situacao": "conferido",
+        "por": "planilha",
+        "em": null,
+        "linha_da_planilha": 600,
+        "par": "banco_nao_ligado",
+        "par_ids": [],
+        "lancamento": null
+      },
+      "soma": {
+        "na_soma": true,
+        "motivo_fora": null
+      },
+      "data_no_caixa": "2026-10-05"
+    },
+    {
+      "banco": "Mercado Pago",
+      "conta": "conta_corrente",
+      "ocorrido_em": "2026-10-14T15:00:00Z",
+      "bruto_cents": null,
+      "taxa_cents": null,
+      "natureza": "movimento",
+      "operacao": "boleto",
+      "pessoa": null,
+      "caso": null,
+      "possivel_dobra_com": [],
+      "agregada": false,
+      "id": "mv_FALSO00000000063",
+      "fonte": "pluggy_conta",
+      "data": "2026-10-14",
+      "direcao": "saida",
+      "valor_cents": 171260,
+      "situacao": "lancada",
+      "descricao_curta": "Boleto pago",
+      "categoria": {
+        "plano": null,
+        "conta": null,
+        "tipo": null,
+        "operacional": null,
+        "tipo_de_entrada": null,
+        "de_onde": null
+      },
+      "conferencia": {
+        "situacao": "nao_conferido",
+        "por": null,
+        "em": null,
+        "linha_da_planilha": null,
+        "par": "sem_par",
+        "par_ids": [],
+        "lancamento": null
+      },
+      "soma": {
+        "na_soma": true,
+        "motivo_fora": null
+      },
+      "data_no_caixa": "2026-10-14"
+    },
+    {
+      "banco": "Mercado Pago",
+      "conta": null,
+      "ocorrido_em": null,
+      "bruto_cents": null,
+      "taxa_cents": null,
+      "natureza": "movimento",
+      "operacao": null,
+      "pessoa": null,
+      "caso": null,
+      "possivel_dobra_com": [],
+      "agregada": false,
+      "id": "ps_FALSO00000000064",
+      "fonte": "planilha_saidas",
+      "data": "2026-10-14",
+      "direcao": "saida",
+      "valor_cents": 171262,
+      "situacao": "registrada",
+      "descricao_curta": "Simples Nacional · Fixo",
+      "categoria": {
+        "plano": null,
+        "conta": null,
+        "tipo": null,
+        "operacional": null,
+        "tipo_de_entrada": null,
+        "de_onde": "planilha"
+      },
+      "conferencia": {
+        "situacao": "conferido",
+        "por": "planilha",
+        "em": null,
+        "linha_da_planilha": 1256,
+        "par": "sem_par",
+        "par_ids": [],
+        "lancamento": null
+      },
+      "soma": {
+        "na_soma": true,
+        "motivo_fora": null
+      },
+      "data_no_caixa": "2026-10-14"
+    }
+  ],
+  "a_receber": [
+    {
+      "id": "ar_FALSO00000000032",
+      "cliente": {
+        "id": "cl_FALSO00000000003",
+        "nome": "Maria Fictícia Souza"
+      },
+      "caso": {
+        "id": "cs_FALSO00000000006",
+        "area": "Família",
+        "advogado": "Tiago",
+        "captacao": "Base de Clientes",
+        "origem": null,
+        "status": "open"
+      },
+      "origem": "planilha_vencimento_sem_recebimento",
+      "tipo_de_informacao": "registrado",
+      "rotulo": "Parcela 2 de 3 · Família",
+      "valor_cents": 200000,
+      "ja_recebido_cents": 0,
+      "vencimento": "2026-11-10",
+      "referencia_em": "2026-11-10",
+      "confianca": "certo",
+      "evidencias": [
+        "Linha 1515 da 4. Entradas: vencimento 10/11, recebimento em branco."
+      ]
+    },
+    {
+      "id": "ar_FALSO00000000033",
+      "cliente": {
+        "id": "cl_FALSO00000000002",
+        "nome": "João Inventado Silva"
+      },
+      "caso": {
+        "id": "cs_FALSO00000000005",
+        "area": "Imobiliário",
+        "advogado": "Diego",
+        "captacao": "Tiago",
+        "origem": "Indicação",
+        "status": "won"
+      },
+      "origem": "contrato_ganho_sem_entrada",
+      "tipo_de_informacao": "deducao",
+      "rotulo": "Valor inicial · Imobiliário",
+      "valor_cents": 300000,
+      "ja_recebido_cents": 150000,
+      "vencimento": null,
+      "referencia_em": "2026-10-01",
+      "confianca": "provavel",
+      "evidencias": [
+        "Caso ganho em 01/10 com R$ 4.500,00.",
+        "Entrou R$ 1.500,00 ligado ao cliente."
+      ]
+    }
+  ],
+  "contratos": {
+    "situacao": "ok",
+    "itens": [
+      {
+        "id": "zs_FALSO00000000034",
+        "tipo": "contrato",
+        "situacao": "assinado",
+        "criado_em": "2026-09-30T14:00:00Z",
+        "assinado_em": "2026-10-01T10:00:00Z",
+        "cliente": {
+          "id": "cl_FALSO00000000002",
+          "nome": "João Inventado Silva"
+        },
+        "caso": {
+          "id": "cs_FALSO00000000005",
+          "area": "Imobiliário",
+          "advogado": "Diego",
+          "captacao": "Tiago",
+          "origem": "Indicação",
+          "status": "won"
+        },
+        "valor_do_contrato_cents": 450000,
+        "valor_de": "caso_hub",
+        "recebido_desde_a_assinatura_cents": 150000,
+        "ultima_entrada_em": "2026-10-05"
+      },
+      {
+        "id": "zs_FALSO00000000035",
+        "tipo": "procuracao",
+        "situacao": "pendente",
+        "criado_em": "2026-10-09T16:00:00Z",
+        "assinado_em": null,
+        "cliente": {
+          "id": null,
+          "nome": "Pessoa Inventada Lima"
+        },
+        "caso": null,
+        "valor_do_contrato_cents": null,
+        "valor_de": null,
+        "recebido_desde_a_assinatura_cents": 0,
+        "ultima_entrada_em": null
+      }
+    ]
+  },
+  "consultas": [
+    {
+      "caso_id": "cs_FALSO00000000004",
+      "cliente": {
+        "id": "cl_FALSO00000000001",
+        "nome": "Ana Falsa de Teste"
+      },
+      "area": "Previdenciário",
+      "advogado": "Beatriz",
+      "captacao": "Marcos",
+      "origem": "Instagram",
+      "caso_criado_em": "2026-10-13T12:00:00Z",
+      "consulta_paga_em": null,
+      "status_do_caso": "won",
+      "pagamento": {
+        "transacao_id": "mv_FALSO00000000007",
+        "valor_cents": 33257,
+        "data": "2026-10-15",
+        "como_ligou": "nome_exato_unico"
+      }
+    },
+    {
+      "caso_id": "cs_FALSO00000000036",
+      "cliente": {
+        "id": null,
+        "nome": "Cliente Inventado Ramos"
+      },
+      "area": "Trabalhista",
+      "advogado": null,
+      "captacao": null,
+      "origem": "Site",
+      "caso_criado_em": "2026-10-14T12:00:00Z",
+      "consulta_paga_em": null,
+      "status_do_caso": "open",
+      "pagamento": null
+    }
+  ],
+  "parcelas_do_drive": [
+    {
+      "id": "dv_FALSO00000000038",
+      "grupo_id": "dg_FALSO00000000037",
+      "cliente": {
+        "id": "cl_FALSO00000000003",
+        "nome": "Maria Fictícia Souza"
+      },
+      "tipo": "Inicial",
+      "forma": "n_de_m",
+      "numero": 1,
+      "de": 3,
+      "valor_cents": 200000,
+      "total_cents": null,
+      "pago_em": "2026-10-10",
+      "mes_da_pasta": "2026-10"
+    },
+    {
+      "id": "dv_FALSO00000000039",
+      "grupo_id": "dg_FALSO00000000040",
+      "cliente": {
+        "id": null,
+        "nome": "Pessoa Inventada Lima"
+      },
+      "tipo": "Êxito",
+      "forma": "pagamento_parcial",
+      "numero": null,
+      "de": null,
+      "valor_cents": 560000,
+      "total_cents": 800000,
+      "pago_em": "2026-09-12",
+      "mes_da_pasta": "2026-09"
+    }
+  ],
+  "clientes": [
+    {
+      "id": "cl_FALSO00000000001",
+      "nome": "Ana Falsa de Teste",
+      "link_no_hub": "https://crm.exemplo.invalid/app/contacts/00000000-0000-4000-8000-000000000001",
+      "casos": [
+        {
+          "id": "cs_FALSO00000000004",
+          "area": "Previdenciário",
+          "status": "won",
+          "valor_do_contrato_cents": null,
+          "ganho_em": "2026-10-15T15:00:00Z",
+          "consulta": "paga",
+          "consulta_paga_em": null,
+          "advogado": "Beatriz",
+          "captacao": "Marcos",
+          "origem": "Instagram"
+        }
+      ],
+      "recebido_na_janela_cents": 33257,
+      "pagamentos": 1,
+      "primeiro_pagamento_em": "2026-10-15",
+      "ultimo_pagamento_em": "2026-10-15"
+    },
+    {
+      "id": "cl_FALSO00000000002",
+      "nome": "João Inventado Silva",
+      "link_no_hub": null,
+      "casos": [
+        {
+          "id": "cs_FALSO00000000005",
+          "area": "Imobiliário",
+          "status": "won",
+          "valor_do_contrato_cents": 450000,
+          "ganho_em": "2026-10-01T10:00:00Z",
+          "consulta": "paga",
+          "consulta_paga_em": null,
+          "advogado": "Diego",
+          "captacao": "Tiago",
+          "origem": "Indicação"
+        }
+      ],
+      "recebido_na_janela_cents": 150000,
+      "pagamentos": 1,
+      "primeiro_pagamento_em": "2026-10-05",
+      "ultimo_pagamento_em": "2026-10-05"
+    },
+    {
+      "id": "cl_FALSO00000000003",
+      "nome": "Maria Fictícia Souza",
+      "link_no_hub": null,
+      "casos": [
+        {
+          "id": "cs_FALSO00000000006",
+          "area": "Família",
+          "status": "open",
+          "valor_do_contrato_cents": 600000,
+          "ganho_em": null,
+          "consulta": "gratis",
+          "consulta_paga_em": null,
+          "advogado": "Tiago",
+          "captacao": "Base de Clientes",
+          "origem": null
+        }
+      ],
+      "recebido_na_janela_cents": 700000,
+      "pagamentos": 2,
+      "primeiro_pagamento_em": "2026-10-09",
+      "ultimo_pagamento_em": "2026-10-10"
+    }
+  ],
+  "resumo_mensal": [
+    {
+      "mes": "2026-08",
+      "entradas_cents": 9100000,
+      "despesas_cents": 6200000,
+      "investimento_expansao_cents": 1500000,
+      "demais_despesas_cents": 300000
+    },
+    {
+      "mes": "2026-09",
+      "entradas_cents": 8800000,
+      "despesas_cents": 6400000,
+      "investimento_expansao_cents": 1700000,
+      "demais_despesas_cents": 250000
+    }
+  ],
+  "conferencia": {
+    "lancamentos": {
+      "por_status": {
+        "rascunho": 154,
+        "confirmado": 0,
+        "descartado": 0
+      },
+      "rascunhos_por_idade": {
+        "ate_3_dias": 20,
+        "de_3_a_7_dias": 40,
+        "mais_de_7_dias": 94
+      },
+      "rascunho_mais_antigo_em": "2026-09-29T15:00:00Z",
+      "confirmados_ultimos_30d": 0,
+      "escondidos_antes_do_inicio": 77
+    },
+    "avisos_abertos": [
+      {
+        "tipo": "fin_comprovante_sem_par",
+        "quantidade": 30,
+        "mais_antigo_em": "2026-10-09T12:00:00Z"
+      }
+    ],
+    "grupo": {
+      "mensagens": 231,
+      "com_anexo": 88,
+      "desde_o_inicio": 181,
+      "com_anexo_desde_o_inicio": 67,
+      "ultima_mensagem_em": "2026-10-16T16:17:28Z",
+      "lidos_por_ia": 0,
+      "lancamentos_com_contato": 3,
+      "lancamentos_com_caso": 0
+    }
+  },
+  "lacunas": [
+    {
+      "codigo": "banco_do_brasil_fora_do_pluggy",
+      "gravidade": "grave",
+      "texto": "O Banco do Brasil ainda movimenta (35 saídas e 7 entradas desde 29/09 na planilha) e não está ligado: só aparece quando a Júlia lança.",
+      "o_que_fazer": "Conectar o Banco do Brasil em meu.pluggy.ai (o responsável)."
+    },
+    {
+      "codigo": "contatos_sem_cpf",
+      "gravidade": "atencao",
+      "texto": "Nenhum contato do hub tem CPF: o pagamento do Mercado Pago não se liga sozinho ao cliente.",
+      "o_que_fazer": "Preencher o CPF no contato ao fechar o contrato."
+    },
+    {
+      "codigo": "zapsign_fora",
+      "gravidade": "atencao",
+      "texto": "Os contratos do ZapSign ainda não entram.",
+      "o_que_fazer": null
+    }
+  ]
+}

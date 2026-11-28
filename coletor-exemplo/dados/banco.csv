@@ -1,0 +1,15 @@
+data,hora,direcao,valor,meio,descricao,pessoa,papel,area,advogado,distribuicao
+2026-11-03,09:12,entrada,3500.00,pix,Pix recebido,Cliente Exemplo Alves,cliente,Imobiliário,Diego,
+2026-11-03,14:40,entrada,350.00,cartao,Pagamento recebido · consulta,Cliente Exemplo Braga,cliente,Educacional,Tiago,
+2026-11-04,10:05,saida,6500.00,boleto,Boleto pago · Aluguel,Imobiliária Exemplo,fornecedor,,,
+2026-11-05,11:30,entrada,1800.00,pix,Pix recebido,Cliente Exemplo Costa,cliente,Administrativo,Marcos,
+2026-11-05,16:22,saida,1850.00,boleto,Boleto pago · Contador,Contabilidade Exemplo,fornecedor,,,
+2026-11-06,08:47,entrada,5200.00,pix,Pix recebido,Cliente Exemplo Duarte,cliente,Imobiliário,Diego,
+2026-11-07,13:15,saida,489.90,cartao,Cartão · Software jurídico,Software Exemplo,fornecedor,,,
+2026-11-09,10:00,saida,4000.00,pix,Pix enviado · distribuição aos sócios,Sócia Exemplo Um,fornecedor,,,nome
+2026-11-09,10:02,saida,4000.00,pix,Pix enviado · distribuição aos sócios,Sócio Exemplo Dois,fornecedor,,,nome
+2026-11-10,15:03,entrada,2400.00,pix,Pix recebido,Cliente Exemplo Esteves,cliente,Educacional,Tiago,
+2026-11-11,09:58,entrada,750.00,pix,Pix recebido,Cliente Exemplo Farias,cliente,,,
+2026-11-12,17:41,saida,312.45,pix,Pix enviado · Material de escritório,Papelaria Exemplo,fornecedor,,,
+2026-11-13,12:10,entrada,4100.00,pix,Pix recebido,Cliente Exemplo Gomes,cliente,Administrativo,Marcos,
+2026-11-14,10:36,saida,2980.00,boleto,Boleto pago · Impostos (DAS),Receita Exemplo,fornecedor,,,

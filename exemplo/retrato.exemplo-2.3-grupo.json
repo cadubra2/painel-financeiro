@@ -1,0 +1,735 @@
+{
+  "versao_do_contrato": "2.3.0",
+  "gerado_em": "2026-10-16T19:55:09Z",
+  "fuso": "America/Fortaleza",
+  "coletor": {
+    "versao": "v12",
+    "intervalo_minutos": 2,
+    "rodada_ms": 7400
+  },
+  "pacote": {
+    "rodada_id": "rodada-FALSA-grupo",
+    "parte": 1,
+    "de": 1,
+    "conteudo_sha256": "000000000000000000000000000000000000000000000000000000000000000a"
+  },
+  "parametros": {
+    "inicio_do_financeiro": "2026-09-29",
+    "mercado_pago_desde": "2026-10-14",
+    "janela_de": "2026-09-24",
+    "janela_ate": "2026-10-16",
+    "previstas_ate": "2026-10-16",
+    "janela_meses": 1,
+    "modo_do_grupo": "conciliacao",
+    "fonte_do_painel": "grupo"
+  },
+  "fontes": [
+    {
+      "id": "grupo_whatsapp",
+      "nome": "Grupo do Financeiro",
+      "situacao": "ok",
+      "ultima_leitura_em": "2026-10-16T19:55:00Z",
+      "ultimo_dado_em": "2026-10-16T16:17:28Z",
+      "cobre_desde": "2026-09-24",
+      "esperado_a_cada_horas": 72,
+      "registros": 231,
+      "na_janela": 0,
+      "observacao": "Modo conciliação: guarda o comprovante e não cria lançamento. Só contagens."
+    },
+    {
+      "id": "lancamentos_hub",
+      "nome": "Rascunhos do hub",
+      "situacao": "ok",
+      "ultima_leitura_em": "2026-10-16T19:55:00Z",
+      "ultimo_dado_em": "2026-10-16T19:50:01Z",
+      "cobre_desde": "2026-08-13",
+      "esperado_a_cada_horas": 24,
+      "registros": 231,
+      "na_janela": 154,
+      "observacao": null
+    },
+    {
+      "id": "casos_hub",
+      "nome": "Casos do hub",
+      "situacao": "ok",
+      "ultima_leitura_em": "2026-10-16T19:55:00Z",
+      "ultimo_dado_em": "2026-10-16T01:40:46Z",
+      "cobre_desde": null,
+      "esperado_a_cada_horas": null,
+      "registros": 3358,
+      "na_janela": null,
+      "observacao": null
+    }
+  ],
+  "conexao_do_banco": null,
+  "saldos": null,
+  "extrato": [
+    {
+      "banco": "Mercado Pago",
+      "conta": null,
+      "bruto_cents": null,
+      "taxa_cents": null,
+      "situacao": "registrada",
+      "natureza": "movimento",
+      "operacao": "pix",
+      "pessoa": {
+        "papel": "pagador",
+        "nome": "Fulano Falso de Tal",
+        "cliente_id": "cl_FALSO00000000001",
+        "como_ligou": "lancamento_com_contato"
+      },
+      "caso": null,
+      "possivel_dobra_com": [],
+      "agregada": false,
+      "conferencia": {
+        "situacao": "conferido",
+        "por": "hub",
+        "em": "2026-10-14T18:00:00Z",
+        "linha_da_planilha": null,
+        "par": "nao_se_aplica",
+        "par_ids": [],
+        "lancamento": null
+      },
+      "soma": {
+        "na_soma": true,
+        "motivo_fora": null
+      },
+      "id": "gr_FALSO00000000001",
+      "fonte": "grupo_financeiro",
+      "data": "2026-10-14",
+      "direcao": "entrada",
+      "valor_cents": 87340,
+      "descricao_curta": "Êxito · Pix",
+      "categoria": {
+        "plano": null,
+        "conta": null,
+        "tipo": null,
+        "operacional": null,
+        "tipo_de_entrada": "exito",
+        "de_onde": "grupo"
+      },
+      "atribuicao": {
+        "advogado": null,
+        "quem_fechou": "Tiago",
+        "quem_fechou_de": "captacao_do_grupo"
+      },
+      "grupo": {
+        "lido_por": "texto_e_ia",
+        "confianca": "alta",
+        "valores_divergem": false,
+        "valor_sem_rs": false,
+        "tem_comprovante": true,
+        "comprovante": "imagem",
+        "leitura_ia": "lida",
+        "mes_de_referencia": null,
+        "tambem_no_banco": true,
+        "direcao_de": "tipo_escrito",
+        "data_de": "comprovante",
+        "pessoa_de": "ia_no_comprovante",
+        "banco_de": "ia",
+        "banco_da_outra_ponta": "Nubank",
+        "caso_de": null,
+        "no_hub": true
+      },
+      "data_no_caixa": "2026-10-14",
+      "ocorrido_em": "2026-10-14T15:00:00Z"
+    },
+    {
+      "banco": "Mercado Pago",
+      "conta": null,
+      "bruto_cents": null,
+      "taxa_cents": null,
+      "situacao": "registrada",
+      "natureza": "movimento",
+      "operacao": "cartao",
+      "pessoa": {
+        "papel": "pagador",
+        "nome": "Mateus Falso Mendes",
+        "cliente_id": null,
+        "como_ligou": null
+      },
+      "caso": null,
+      "possivel_dobra_com": [],
+      "agregada": false,
+      "conferencia": {
+        "situacao": "nao_conferido",
+        "por": null,
+        "em": null,
+        "linha_da_planilha": null,
+        "par": "nao_se_aplica",
+        "par_ids": [],
+        "lancamento": null
+      },
+      "soma": {
+        "na_soma": true,
+        "motivo_fora": null
+      },
+      "id": "gr_FALSO00000000002",
+      "fonte": "grupo_financeiro",
+      "data": "2026-10-15",
+      "direcao": "entrada",
+      "valor_cents": 5000,
+      "descricao_curta": "ALFA · agosto",
+      "categoria": {
+        "plano": null,
+        "conta": null,
+        "tipo": null,
+        "operacional": null,
+        "tipo_de_entrada": "alfa",
+        "de_onde": "grupo"
+      },
+      "atribuicao": {
+        "advogado": null,
+        "quem_fechou": null,
+        "quem_fechou_de": null
+      },
+      "grupo": {
+        "lido_por": "texto",
+        "confianca": "media",
+        "valores_divergem": false,
+        "valor_sem_rs": false,
+        "tem_comprovante": true,
+        "comprovante": "imagem",
+        "leitura_ia": "pendente",
+        "mes_de_referencia": "2026-08",
+        "tambem_no_banco": false,
+        "direcao_de": "palavra_de_entrada",
+        "data_de": "mensagem",
+        "pessoa_de": "palpite_do_texto",
+        "banco_de": "alfa",
+        "banco_da_outra_ponta": null,
+        "caso_de": null,
+        "no_hub": true
+      },
+      "data_no_caixa": "2026-10-15",
+      "ocorrido_em": "2026-10-15T15:00:00Z"
+    },
+    {
+      "banco": null,
+      "conta": null,
+      "bruto_cents": null,
+      "taxa_cents": null,
+      "situacao": "registrada",
+      "natureza": "movimento",
+      "operacao": "pix",
+      "pessoa": {
+        "papel": "pagador",
+        "nome": "Beltrana Falsa Souza",
+        "cliente_id": null,
+        "como_ligou": null
+      },
+      "caso": null,
+      "possivel_dobra_com": [],
+      "agregada": false,
+      "conferencia": {
+        "situacao": "nao_conferido",
+        "por": null,
+        "em": null,
+        "linha_da_planilha": null,
+        "par": "nao_se_aplica",
+        "par_ids": [],
+        "lancamento": null
+      },
+      "soma": {
+        "na_soma": true,
+        "motivo_fora": null
+      },
+      "id": "gr_FALSO00000000003",
+      "fonte": "grupo_financeiro",
+      "data": "2026-10-16",
+      "direcao": "entrada",
+      "valor_cents": 300000,
+      "descricao_curta": "Comprovante · Pix",
+      "categoria": {
+        "plano": null,
+        "conta": null,
+        "tipo": null,
+        "operacional": null,
+        "tipo_de_entrada": null,
+        "de_onde": "grupo"
+      },
+      "atribuicao": {
+        "advogado": null,
+        "quem_fechou": null,
+        "quem_fechou_de": null
+      },
+      "grupo": {
+        "lido_por": "ia",
+        "confianca": "media",
+        "valores_divergem": false,
+        "valor_sem_rs": false,
+        "tem_comprovante": true,
+        "comprovante": "pdf",
+        "leitura_ia": "lida",
+        "mes_de_referencia": null,
+        "tambem_no_banco": false,
+        "direcao_de": "ia_recebedor_escritorio",
+        "data_de": "comprovante",
+        "pessoa_de": "ia_no_comprovante",
+        "banco_de": null,
+        "banco_da_outra_ponta": null,
+        "caso_de": null,
+        "no_hub": true
+      },
+      "data_no_caixa": "2026-10-16",
+      "ocorrido_em": "2026-10-16T15:00:00Z"
+    },
+    {
+      "banco": null,
+      "conta": null,
+      "bruto_cents": null,
+      "taxa_cents": null,
+      "situacao": "registrada",
+      "natureza": "movimento",
+      "operacao": "pix",
+      "pessoa": {
+        "papel": "fornecedor",
+        "nome": "Fornecedor Falso Ltda",
+        "cliente_id": null,
+        "como_ligou": null
+      },
+      "caso": null,
+      "possivel_dobra_com": [],
+      "agregada": false,
+      "conferencia": {
+        "situacao": "nao_conferido",
+        "por": null,
+        "em": null,
+        "linha_da_planilha": null,
+        "par": "nao_se_aplica",
+        "par_ids": [],
+        "lancamento": null
+      },
+      "soma": {
+        "na_soma": true,
+        "motivo_fora": null
+      },
+      "id": "gr_FALSO00000000004",
+      "fonte": "grupo_financeiro",
+      "data": "2026-10-14",
+      "direcao": "saida",
+      "valor_cents": 171260,
+      "descricao_curta": "Despesa · Pix",
+      "categoria": {
+        "plano": null,
+        "conta": null,
+        "tipo": null,
+        "operacional": null,
+        "tipo_de_entrada": null,
+        "de_onde": "grupo"
+      },
+      "grupo": {
+        "lido_por": "texto",
+        "confianca": "baixa",
+        "valores_divergem": true,
+        "valor_sem_rs": true,
+        "tem_comprovante": true,
+        "comprovante": "imagem",
+        "leitura_ia": "lida",
+        "mes_de_referencia": null,
+        "tambem_no_banco": false,
+        "direcao_de": "ia_pagador_escritorio",
+        "data_de": "mensagem",
+        "pessoa_de": "ia_no_comprovante",
+        "banco_de": null,
+        "banco_da_outra_ponta": null,
+        "caso_de": null,
+        "no_hub": true
+      },
+      "data_no_caixa": "2026-10-14",
+      "ocorrido_em": "2026-10-14T15:00:00Z"
+    },
+    {
+      "banco": null,
+      "conta": null,
+      "bruto_cents": null,
+      "taxa_cents": null,
+      "situacao": "registrada",
+      "natureza": "movimento",
+      "operacao": null,
+      "pessoa": null,
+      "caso": null,
+      "possivel_dobra_com": [],
+      "agregada": true,
+      "conferencia": {
+        "situacao": "nao_conferido",
+        "por": null,
+        "em": null,
+        "linha_da_planilha": null,
+        "par": "nao_se_aplica",
+        "par_ids": [],
+        "lancamento": null
+      },
+      "soma": {
+        "na_soma": true,
+        "motivo_fora": null
+      },
+      "id": "gp_FALSO00000000005",
+      "fonte": "grupo_financeiro",
+      "data": "2026-10-01",
+      "direcao": "saida",
+      "valor_cents": 76420,
+      "descricao_curta": "Pessoal · soma do mês",
+      "categoria": {
+        "plano": null,
+        "conta": "Pessoal",
+        "tipo": null,
+        "operacional": null,
+        "tipo_de_entrada": null,
+        "de_onde": "grupo"
+      },
+      "grupo": {
+        "lido_por": "texto",
+        "confianca": "baixa",
+        "valores_divergem": false,
+        "valor_sem_rs": false,
+        "tem_comprovante": false,
+        "comprovante": null,
+        "leitura_ia": "nao_se_aplica",
+        "mes_de_referencia": null,
+        "tambem_no_banco": false,
+        "direcao_de": "tipo_escrito",
+        "data_de": "mensagem",
+        "pessoa_de": null,
+        "banco_de": null,
+        "banco_da_outra_ponta": null,
+        "caso_de": null,
+        "no_hub": true
+      },
+      "data_no_caixa": "2026-10-01",
+      "ocorrido_em": "2026-10-01T15:00:00Z"
+    },
+    {
+      "banco": null,
+      "conta": null,
+      "bruto_cents": null,
+      "taxa_cents": null,
+      "situacao": "registrada",
+      "natureza": "movimento",
+      "operacao": "pix",
+      "pessoa": null,
+      "caso": null,
+      "possivel_dobra_com": [],
+      "agregada": false,
+      "conferencia": {
+        "situacao": "nao_conferido",
+        "por": null,
+        "em": null,
+        "linha_da_planilha": null,
+        "par": "nao_se_aplica",
+        "par_ids": [],
+        "lancamento": null
+      },
+      "soma": {
+        "na_soma": true,
+        "motivo_fora": null
+      },
+      "id": "gr_FALSO00000000006",
+      "fonte": "grupo_financeiro",
+      "data": "2026-09-30",
+      "direcao": "entrada",
+      "valor_cents": 35000,
+      "descricao_curta": "Consulta · Pix",
+      "categoria": {
+        "plano": null,
+        "conta": null,
+        "tipo": null,
+        "operacional": null,
+        "tipo_de_entrada": "consulta",
+        "de_onde": "grupo"
+      },
+      "atribuicao": {
+        "advogado": null,
+        "quem_fechou": null,
+        "quem_fechou_de": null
+      },
+      "grupo": {
+        "lido_por": "texto",
+        "confianca": "media",
+        "valores_divergem": false,
+        "valor_sem_rs": false,
+        "tem_comprovante": true,
+        "comprovante": "imagem",
+        "leitura_ia": "pendente",
+        "mes_de_referencia": null,
+        "tambem_no_banco": false,
+        "direcao_de": "palavra_de_entrada",
+        "data_de": "mensagem",
+        "pessoa_de": null,
+        "banco_de": null,
+        "banco_da_outra_ponta": null,
+        "caso_de": null,
+        "no_hub": false
+      },
+      "data_no_caixa": "2026-09-30",
+      "ocorrido_em": "2026-09-30T15:00:00Z"
+    },
+    {
+      "banco": null,
+      "conta": null,
+      "bruto_cents": null,
+      "taxa_cents": null,
+      "situacao": "registrada",
+      "natureza": "movimento",
+      "operacao": "pix",
+      "pessoa": null,
+      "caso": null,
+      "possivel_dobra_com": [],
+      "agregada": false,
+      "conferencia": {
+        "situacao": "descartado",
+        "por": "hub",
+        "em": "2026-10-15T20:00:00Z",
+        "linha_da_planilha": null,
+        "par": "nao_se_aplica",
+        "par_ids": [],
+        "lancamento": null
+      },
+      "soma": {
+        "na_soma": false,
+        "motivo_fora": "descartado_na_conferencia"
+      },
+      "id": "gr_FALSO00000000007",
+      "fonte": "grupo_financeiro",
+      "data": "2026-10-15",
+      "direcao": "entrada",
+      "valor_cents": 20000,
+      "descricao_curta": "Parcela · Pix",
+      "categoria": {
+        "plano": null,
+        "conta": null,
+        "tipo": null,
+        "operacional": null,
+        "tipo_de_entrada": "parcela",
+        "de_onde": "grupo"
+      },
+      "atribuicao": {
+        "advogado": null,
+        "quem_fechou": null,
+        "quem_fechou_de": null
+      },
+      "grupo": {
+        "lido_por": "texto",
+        "confianca": "media",
+        "valores_divergem": false,
+        "valor_sem_rs": false,
+        "tem_comprovante": true,
+        "comprovante": "imagem",
+        "leitura_ia": "pendente",
+        "mes_de_referencia": null,
+        "tambem_no_banco": false,
+        "direcao_de": "palavra_de_entrada",
+        "data_de": "mensagem",
+        "pessoa_de": null,
+        "banco_de": null,
+        "banco_da_outra_ponta": null,
+        "caso_de": null,
+        "no_hub": true
+      },
+      "data_no_caixa": "2026-10-15",
+      "ocorrido_em": "2026-10-15T15:00:00Z"
+    }
+  ],
+  "a_receber": [],
+  "contratos": null,
+  "consultas": [],
+  "parcelas_do_drive": [],
+  "clientes": [
+    {
+      "id": "cl_FALSO00000000001",
+      "nome": "Fulano Falso de Tal",
+      "link_no_hub": null,
+      "casos": [],
+      "recebido_na_janela_cents": 87340,
+      "pagamentos": 1,
+      "primeiro_pagamento_em": "2026-10-14",
+      "ultimo_pagamento_em": "2026-10-14"
+    }
+  ],
+  "resumo_mensal": [],
+  "conferencia": {
+    "lancamentos": {
+      "por_status": {
+        "rascunho": 154,
+        "confirmado": 0,
+        "descartado": 0
+      },
+      "rascunhos_por_idade": {
+        "ate_3_dias": 20,
+        "de_3_a_7_dias": 40,
+        "mais_de_7_dias": 94
+      },
+      "rascunho_mais_antigo_em": "2026-09-29T15:00:00Z",
+      "confirmados_ultimos_30d": 0,
+      "escondidos_antes_do_inicio": 77
+    },
+    "avisos_abertos": [
+      {
+        "tipo": "fin_comprovante_sem_par",
+        "quantidade": 30,
+        "mais_antigo_em": "2026-10-09T12:00:00Z"
+      }
+    ],
+    "grupo": {
+      "mensagens": 231,
+      "com_anexo": 88,
+      "desde_o_inicio": 181,
+      "com_anexo_desde_o_inicio": 67,
+      "ultima_mensagem_em": "2026-10-16T16:17:28Z",
+      "lidos_por_ia": 0,
+      "lancamentos_com_contato": 3,
+      "lancamentos_com_caso": 0,
+      "leitura_ia": "parada",
+      "falhou": 0,
+      "pulada": 0,
+      "pendentes": 88,
+      "ultima_leitura_ia_em": null,
+      "linhas_com_valor": 64,
+      "arquivos_sem_valor": 25
+    }
+  },
+  "lacunas": [
+    {
+      "codigo": "so_o_grupo",
+      "gravidade": "info",
+      "texto": "Fonte: só o grupo do Financeiro. Mostra o que a equipe postou no grupo.",
+      "o_que_fazer": null
+    },
+    {
+      "codigo": "grupo_leitura_ia_parada",
+      "gravidade": "atencao",
+      "texto": "Há comprovantes na fila e a IA não leu nenhum nas últimas 24 horas.",
+      "o_que_fazer": "Avisar quem cuida do hub."
+    }
+  ],
+  "por_socio": {
+    "base": "extrato_entradas_na_soma",
+    "meses": [
+      "2026-10",
+      "2026-09"
+    ],
+    "socios": [
+      "Marcos",
+      "Diego",
+      "Tiago"
+    ],
+    "pelo_advogado": [],
+    "por_quem_fechou": [],
+    "atribuicao": {
+      "entradas": 5,
+      "entradas_cents": 447340,
+      "sem_caso": 5,
+      "sem_caso_cents": 447340,
+      "com_caso": 0,
+      "com_caso_cents": 0,
+      "advogado_socio": 0,
+      "advogado_socio_cents": 0,
+      "quem_fechou_socio": 1,
+      "quem_fechou_socio_cents": 87340,
+      "quem_fechou_de": {
+        "registro_do_ganho": 0,
+        "captacao_da_planilha": 0,
+        "captacao_do_caso": 0,
+        "captacao_do_grupo": 1
+      }
+    }
+  },
+  "grupo_financeiro": {
+    "modo": "so_o_grupo",
+    "fontes_fora_do_modo": [
+      "mercado_pago",
+      "pluggy_conta",
+      "pluggy_cartao",
+      "pluggy_saldos",
+      "planilha_entradas",
+      "planilha_saidas",
+      "zapsign",
+      "drive_financeiro",
+      "moskit"
+    ],
+    "livro": {
+      "ligado": true,
+      "desde": "2026-09-24",
+      "mensagens": 231,
+      "apagadas_no_hub": 1,
+      "linhas": 9,
+      "atualizado_em": "2026-10-16T19:50:00Z"
+    },
+    "contagem": {
+      "linhas": 9,
+      "entradas": 5,
+      "saidas": 2,
+      "sem_direcao": 1,
+      "sem_valor": 1,
+      "pessoal_agregado": 1,
+      "com_comprovante": 6,
+      "sem_comprovante": 1,
+      "valores_divergem": 1,
+      "tambem_no_banco": 1,
+      "apagadas_no_hub": 1,
+      "lido_por": {
+        "texto": 4,
+        "ia": 1,
+        "texto_e_ia": 1,
+        "nenhum": 1
+      },
+      "confianca": {
+        "alta": 1,
+        "media": 4,
+        "baixa": 2
+      }
+    },
+    "fora_do_extrato": [
+      {
+        "id": "gr_FALSO00000000008",
+        "data": "2026-10-13",
+        "ocorrido_em": "2026-10-13T12:37:00Z",
+        "valor_cents": 21390,
+        "motivo": "direcao_desconhecida",
+        "grupo": {
+          "lido_por": "texto",
+          "confianca": "baixa",
+          "valores_divergem": false,
+          "valor_sem_rs": true,
+          "tem_comprovante": true,
+          "comprovante": "imagem",
+          "leitura_ia": "pendente",
+          "mes_de_referencia": null,
+          "tambem_no_banco": false,
+          "direcao_de": null,
+          "data_de": "mensagem",
+          "pessoa_de": null,
+          "banco_de": null,
+          "banco_da_outra_ponta": null,
+          "caso_de": null,
+          "no_hub": true
+        }
+      },
+      {
+        "id": "gr_FALSO00000000009",
+        "data": "2026-10-14",
+        "ocorrido_em": "2026-10-14T15:50:00Z",
+        "valor_cents": null,
+        "motivo": "sem_valor",
+        "grupo": {
+          "lido_por": "nenhum",
+          "confianca": "baixa",
+          "valores_divergem": false,
+          "valor_sem_rs": false,
+          "tem_comprovante": true,
+          "comprovante": "imagem",
+          "leitura_ia": "pendente",
+          "mes_de_referencia": null,
+          "tambem_no_banco": false,
+          "direcao_de": null,
+          "data_de": "mensagem",
+          "pessoa_de": null,
+          "banco_de": null,
+          "banco_da_outra_ponta": null,
+          "caso_de": null,
+          "no_hub": true
+        }
+      }
+    ]
+  }
+}
